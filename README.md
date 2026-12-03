@@ -24,6 +24,8 @@ Bring the golden age of instant messaging back to Steam: three nostalgic Messeng
 
 ## Before and after
 
+<p align="center"><img src="media/before-after.gif" width="270" alt="Steam's Friends list turning into Steam Live Messenger and back"></p>
+
 | Steam | Steam Live Messenger (Messenger 2026 Evolution) |
 | :---: | :---: |
 | <img src="screenshots/stock-friends.png" width="330" alt="Stock Steam Friends list"> | <img src="screenshots/evolution-friends.png" width="330" alt="Steam Live Messenger Friends list with the music player"> |
