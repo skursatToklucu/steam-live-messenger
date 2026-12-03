@@ -1,0 +1,211 @@
+/*
+ * Composer: formatting toolbar (Steam's emoticon/upload/voice buttons plus
+ * our Nudge button) above a white text box with a classic "Send" button.
+ */
+html.friendsui-container .chatEntry {
+	flex-wrap: wrap;
+	align-items: stretch;
+	height: auto;
+	min-height: 0;
+	padding: 0 8px 8px 8px;
+	gap: 0 6px;
+	background: var(--slm-surface);
+	border-top: 1px solid var(--slm-border-soft);
+}
+
+/* Toolbar row ------------------------------------------------------------ */
+html.friendsui-container .chatEntry .chatEntryActionsContainer {
+	order: 1;
+	flex: 0 0 auto;
+	height: 28px;
+	min-height: 28px;
+	align-items: center;
+	gap: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsGroup,
+html.friendsui-container .chatEntry .ChatMessageEntryVoice,
+html.friendsui-container .chatEntry .ChatMessageEntryVoice .buttonsContainer {
+	height: 26px;
+	align-items: center;
+	gap: 1px;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	margin: 0;
+	padding: 0;
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsContainer button {
+	flex: 0 0 28px;
+	max-width: none;
+	width: 28px;
+	height: 24px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var(--slm-button-radius);
+	box-shadow: none;
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsContainer button:hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsContainer button svg {
+	width: 18px;
+	height: 18px;
+	color: #3d6a99;
+	fill: #3d6a99;
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsContainer .EmoticonPickerButton svg {
+	visibility: hidden;
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsContainer .EmoticonPickerButton {
+	background: url("../../assets/emoticons/smile.svg") center / 18px 18px no-repeat;
+}
+
+html.friendsui-container .chatEntry .chatEntryActionsContainer .EmoticonPickerButton:hover {
+	background:
+		url("../../assets/emoticons/smile.svg") center / 18px 18px no-repeat,
+		var(--slm-button-bg-hover);
+}
+
+html.friendsui-container .chatEntry .VoiceToggle.Disabled {
+	opacity: 0.45;
+}
+
+/* Our toolbar buttons (Nudge) sit right after Steam's, on the same line:
+   Steam aligns its icon group to the bottom of the row, so do we. */
+.slm-formatbar {
+	order: 2;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	gap: 1px;
+	height: 28px;
+	min-width: 0;
+}
+
+html.friendsui-container .chatEntry > .slm-formatbar {
+	align-self: flex-end;
+	margin: 0;
+}
+
+html.friendsui-container .chatEntry .slm-nudge-button {
+	width: 28px;
+	min-width: 28px;
+	height: 24px;
+	padding: 0;
+	justify-content: center;
+}
+
+html.friendsui-container .chatEntry .slm-nudge-button .slm-tbtn__icon {
+	width: 18px;
+	height: 18px;
+	background-size: 18px 18px;
+}
+
+/* Text box + Send ------------------------------------------------------- */
+html.friendsui-container .chatEntry form.chatEntryControls {
+	order: 3;
+	flex: 1 1 100%;
+	height: auto;
+	min-height: 52px;
+	gap: 6px;
+	align-items: stretch;
+	background: none;
+	box-shadow: none;
+}
+
+html.friendsui-container .chatEntry .chatTextarea {
+	flex: 1 1 auto;
+	min-height: 52px;
+	padding: 4px 6px;
+	background: var(--slm-input-bg);
+	border: 1px solid var(--slm-input-border);
+	border-radius: 2px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+	color: var(--slm-text) !important;
+	font-family: var(--slm-font);
+	font-size: 13px;
+	line-height: 18px;
+	caret-color: #000000;
+}
+
+html.friendsui-container .chatEntry .chatTextarea:focus {
+	border-color: #3d7bad;
+	outline: none;
+}
+
+html.friendsui-container .chatEntry .chatTextarea::placeholder {
+	color: var(--slm-text-faint);
+}
+
+html.friendsui-container .chatEntry .chatSubmitButton[type="submit"] {
+	width: 72px;
+	min-width: 72px;
+	height: auto;
+	align-self: stretch;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--slm-button-bg);
+	border: 1px solid var(--slm-button-border);
+	border-radius: var(--slm-button-radius);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+	color: var(--slm-text);
+	opacity: 1;
+}
+
+html.friendsui-container .chatEntry .chatSubmitButton[type="submit"] svg {
+	display: none;
+}
+
+html.friendsui-container .chatEntry .chatSubmitButton[type="submit"]::after {
+	content: var(--slm-str-send);
+	font: var(--slm-font-size) var(--slm-font);
+	color: var(--slm-text);
+}
+
+html.friendsui-container .chatEntry .chatSubmitButton[type="submit"]:not(.disabled):hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+}
+
+html.friendsui-container .chatEntry .chatSubmitButton[type="submit"]:not(.disabled):active {
+	background: var(--slm-button-bg-active);
+}
+
+html.friendsui-container .chatEntry .chatSubmitButton[type="submit"].disabled::after {
+	color: #8d8d8d;
+}
+
+/* Voice: hidden while unavailable (the header "Voice" button shows the
+   disabled state); otherwise a plain toolbar icon. */
+html.friendsui-container .chatEntry .ChatMessageEntryVoice.Disabled {
+	display: none;
+}
+
+html.friendsui-container .chatEntry .ChatMessageEntryVoice {
+	outline: 0;
+	opacity: 1;
+}
+
+html.friendsui-container .chatEntry .VoiceToggleIconCtn {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+}

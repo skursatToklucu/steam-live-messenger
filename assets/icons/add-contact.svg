@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <!-- Original artwork (CC0): generic contact silhouette with a plus. -->
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3e6"/><stop offset="1" stop-color="#3f73a8"/></linearGradient>
+    <radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9ffad"/><stop offset=".5" stop-color="#4fb515"/><stop offset="1" stop-color="#2a7a00"/></radialGradient>
+  </defs>
+  <circle cx="8" cy="6" r="3.6" fill="url(#p)" stroke="#2d5a88" stroke-width=".8"/>
+  <path d="M1.5 17.5c0-4 2.9-6.4 6.5-6.4s6.5 2.4 6.5 6.4z" fill="url(#p)" stroke="#2d5a88" stroke-width=".8"/>
+  <circle cx="15" cy="14.5" r="4.3" fill="url(#g)" stroke="#1f5c00" stroke-width=".8"/>
+  <path d="M15 12.2v4.6M12.7 14.5h4.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

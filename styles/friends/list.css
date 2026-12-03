@@ -1,0 +1,211 @@
+/*
+ * Contact rows: status-framed display picture, name, and the
+ * "What I'm Playing" line underneath.
+ */
+
+html.friendsui-container .friendlist .FriendsListContent {
+	margin: 0 5px;
+	background: var(--slm-surface);
+	border-inline: 1px solid var(--slm-border-strong);
+}
+
+html.friendsui-container .friendlistListContainer {
+	padding-top: 2px;
+}
+
+html.friendsui-container .friendlistListContainer .listContentContainer {
+	padding: 0 2px 6px 2px;
+}
+
+/* ---- Row ------------------------------------------------------------ */
+html.friendsui-container .friendlist .friend {
+	--slm-c: var(--slm-online);
+	--slm-l: var(--slm-online-light);
+	--slm-d: var(--slm-online-dark);
+	height: auto;
+	min-height: 38px;
+	margin: 0 3px 1px 3px;
+	padding: 2px 6px 2px 10px;
+	gap: 7px;
+	align-items: center;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--slm-row-radius);
+	box-sizing: border-box;
+	color: var(--slm-text);
+}
+
+html.friendsui-container .friendlist .friend:hover {
+	background: var(--slm-hover-bg);
+	border-color: var(--slm-hover-border);
+}
+
+html.friendsui-container .friendlist .friend:is(:focus, .gpfocus, .focus) {
+	background: var(--slm-select-bg);
+	border-color: var(--slm-select-border);
+}
+
+html.friendsui-container .friendlist .friend > span:first-child {
+	display: none;
+}
+
+/* Hide Steam's game icon column; "What I'm Playing" shows the game below the name. */
+html.friendsui-container .friendlist .friend .FriendInGameIcon {
+	display: none;
+}
+
+/* ---- Display picture + presence frame ------------------------------- */
+html.friendsui-container .friendlist .friend .avatarHolder {
+	position: relative;
+	width: var(--slm-dp-contact) !important;
+	height: var(--slm-dp-contact) !important;
+	padding: 2px;
+	margin: 0;
+	border-radius: 4px;
+	background: linear-gradient(180deg, var(--slm-l) 0%, var(--slm-c) 50%, var(--slm-d) 100%);
+	border: 1px solid var(--slm-d);
+	box-shadow: 0 1px 2px rgba(0, 40, 90, 0.25);
+	box-sizing: content-box;
+}
+
+html.friendsui-container .friendlist .friend .avatarHolder::after {
+	content: "";
+	position: absolute;
+	inset: 0 0 52% 0;
+	border-radius: 3px 3px 30% 30% / 3px 3px 6px 6px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.05));
+	pointer-events: none;
+}
+
+html.friendsui-container .friendlist .friend .avatarHolder img.avatar {
+	width: 100% !important;
+	height: 100% !important;
+	border-radius: 2px;
+	border: 1px solid rgba(0, 0, 0, 0.3);
+	box-sizing: border-box;
+	object-fit: cover;
+	background: #ffffff;
+}
+
+html.friendsui-container .friendlist .friend .avatarHolder :is(.avatarStatus, .avatarFrame) {
+	display: none;
+}
+
+html.friendsui-container .friendlist .friend.ingame {
+	--slm-c: var(--slm-ingame);
+	--slm-l: var(--slm-ingame-light);
+	--slm-d: var(--slm-ingame-dark);
+}
+
+html.friendsui-container .friendlist .friend.awayOrSnooze {
+	--slm-c: var(--slm-away);
+	--slm-l: var(--slm-away-light);
+	--slm-d: var(--slm-away-dark);
+}
+
+html.friendsui-container .friendlist .friend.offline {
+	--slm-c: var(--slm-offline);
+	--slm-l: var(--slm-offline-light);
+	--slm-d: var(--slm-offline-dark);
+}
+
+html.friendsui-container .friendlist .friend.offline .avatarHolder img.avatar {
+	filter: grayscale(0.85) opacity(0.75);
+}
+
+/* ---- Name & second line --------------------------------------------- */
+html.friendsui-container .friendlist .friend .labelHolder {
+	opacity: 1;
+	min-width: 0;
+	gap: 0;
+	justify-content: center;
+}
+
+html.friendsui-container .friendlist .friend .statusAndName {
+	align-items: center;
+	height: auto;
+	margin: 0;
+}
+
+html.friendsui-container .friendlist .friend .playerName {
+	color: var(--slm-text) !important;
+	font-size: var(--slm-font-size);
+	font-weight: normal;
+	line-height: 16px;
+}
+
+html.friendsui-container .friendlist .friend.offline .playerName {
+	color: var(--slm-text-muted) !important;
+}
+
+html.friendsui-container .friendlist .friend .richPresenceContainer {
+	min-width: 0;
+	height: auto;
+}
+
+html.friendsui-container .friendlist .friend .richPresenceLabel {
+	color: var(--slm-text-muted) !important;
+	font-size: var(--slm-font-size-small) !important;
+	line-height: 14px;
+	height: auto;
+	text-shadow: none;
+}
+
+html.friendsui-container .friendlist .friend.offline .richPresenceLabel {
+	color: var(--slm-text-faint) !important;
+}
+
+/* "What I'm Playing": retro gamepad glyph before the game title. */
+html.friendsui-container .friendlist .friend.ingame .richPresenceLabel.gameName {
+	padding-inline-start: 17px;
+	background: url("../../assets/icons/playing.svg") 0 50% / 13px 13px no-repeat;
+	color: #2d5d8e !important;
+}
+
+html.friendsui-container .friendlist .friend.ingame .richPresenceContainer .richPresenceLabel:not(.gameName) {
+	padding-inline-start: 17px;
+	color: var(--slm-text-faint) !important;
+}
+
+/* Away "zZz" and the row context-menu arrow. */
+html.friendsui-container .friendlist .friend .SnoozeContainer .SnoozeZ {
+	color: var(--slm-away-dark);
+}
+
+html.friendsui-container .friendlist .friend .ContextMenuButton .SVGIcon_Button {
+	color: #303030;
+	fill: #303030;
+}
+
+/* ---- Unread conversation indicator ----------------------------------- */
+html.friendsui-container .friendlist .unreadFriend .friend {
+	background: linear-gradient(180deg, #fff8e8 0%, #ffe9b8 100%);
+	border-color: #f0c060;
+}
+
+html.friendsui-container .unreadFriend .FriendMessageCount,
+html.friendsui-container .ChatRoomListGroupItem .FriendMessageCount {
+	top: 50%;
+	margin: 0;
+	transform: translateY(-50%);
+	inset-inline-end: 10px;
+	min-width: 18px;
+	padding: 0 6px 0 20px;
+	height: 17px;
+	line-height: 16px;
+	border-radius: 9px;
+	border: 1px solid #c97a00;
+	background:
+		url("../../assets/icons/message.svg") 4px 50% / 13px 10px no-repeat,
+		linear-gradient(180deg, #fff1c2 0%, #ffc94d 50%, #f5a300 51%, #ffc23d 100%);
+	box-shadow: 0 1px 2px rgba(120, 70, 0, 0.35);
+	color: #3b2500;
+	font-size: var(--slm-font-size-small);
+	font-weight: bold;
+	animation: none;
+}
+
+/* Typing indicator dots inside a contact row, if Steam shows one. */
+html.friendsui-container .friendlist .friend .FriendIsTyping {
+	color: var(--slm-text-muted);
+}

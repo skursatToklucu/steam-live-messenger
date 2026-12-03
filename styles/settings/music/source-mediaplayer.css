@@ -1,0 +1,4 @@
+/* Setting Preferred source: Media Player. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-source: mediaplayer;
+}

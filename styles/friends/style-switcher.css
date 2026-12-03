@@ -1,0 +1,126 @@
+/*
+ * Style switcher: a small paint button in the top-right corner of the
+ * Friends list header (where Messenger 2009 kept its scene button) and the
+ * menu it opens. Built by scripts/modules/style-switcher.js.
+ */
+html.friendsui-container .currentUserContainer .AvatarAndUser {
+	padding-inline-end: 36px;
+}
+
+html.friendsui-container .currentUserContainer .slm-stylebtn {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--slm-button-radius);
+	background: none;
+	cursor: default;
+	transition: background-color 0.12s, border-color 0.12s;
+}
+
+html.friendsui-container .currentUserContainer .slm-stylebtn:hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+}
+
+html.friendsui-container .currentUserContainer .slm-stylebtn[aria-expanded="true"] {
+	background: var(--slm-button-bg-active);
+	border-color: var(--slm-button-border-hover);
+}
+
+html.friendsui-container .currentUserContainer .slm-stylebtn:focus-visible {
+	outline: 2px solid var(--slm-select-border);
+	outline-offset: 1px;
+}
+
+.slm-stylebtn__icon {
+	width: 16px;
+	height: 16px;
+	background: center / 16px 16px no-repeat;
+}
+
+/* ---- Menu ---------------------------------------------------------------- */
+.slm-stylemenu {
+	position: fixed;
+	z-index: 10000;
+	min-width: 220px;
+	padding: var(--slm-menu-pad);
+	background: var(--slm-menu-bg);
+	border: 1px solid var(--slm-menu-border);
+	border-radius: var(--slm-menu-radius);
+	box-shadow: 0 6px 18px rgba(0, 30, 70, 0.22);
+	color: var(--slm-text);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+}
+
+.slm-stylemenu__heading {
+	padding: 4px 10px 3px 10px;
+	color: var(--slm-text-muted);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size-small);
+	font-weight: 600;
+}
+
+.slm-stylemenu__item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	width: 100%;
+	height: 27px;
+	padding: 4px 10px 4px 6px;
+	border: 1px solid transparent;
+	border-radius: var(--slm-menu-item-radius);
+	background: none;
+	color: var(--slm-text);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	text-align: start;
+	cursor: default;
+}
+
+.slm-stylemenu__item:is(:hover, :focus-visible):not(:disabled) {
+	background: var(--slm-select-bg);
+	border-color: var(--slm-select-border);
+	outline: none;
+}
+
+.slm-stylemenu__item:disabled {
+	opacity: 0.6;
+}
+
+.slm-stylemenu__check {
+	flex: none;
+	width: 16px;
+	text-align: center;
+	color: var(--slm-online-dark);
+	font-weight: 700;
+}
+
+.slm-stylemenu__item[aria-checked="true"] .slm-stylemenu__check::before {
+	content: "\2713";
+}
+
+.slm-stylemenu__item[aria-checked="true"] .slm-stylemenu__label {
+	font-weight: 600;
+}
+
+.slm-stylemenu__status {
+	max-width: 260px;
+	padding: 5px 10px 3px 10px;
+	color: var(--slm-text-muted);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size-small);
+}
+
+.slm-stylemenu__status:empty {
+	display: none;
+}

@@ -1,0 +1,96 @@
+/*
+ * Contact group headers ("Online (2)", "Offline (41)", "In-Game"…)
+ * Expand/collapse stays native: we only restyle Steam's own toggle.
+ */
+html.friendsui-container .friendlist .friendGroup {
+	margin: 0;
+	padding: 0;
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+html.friendsui-container .friendlist .friendGroup .groupHeaderContainer {
+	height: auto;
+	align-items: center;
+	background: none;
+}
+
+html.friendsui-container .friendlist .friendGroup .groupName {
+	height: 22px;
+	min-height: 22px;
+	margin: 4px 3px 1px 3px;
+	padding: 0 6px 0 6px;
+	gap: 6px;
+	align-items: center;
+	color: var(--slm-text-group) !important;
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: normal;
+	border: 1px solid transparent;
+	border-radius: var(--slm-row-radius);
+	background: none;
+}
+
+html.friendsui-container .friendlist .friendGroup .groupName:hover {
+	background: var(--slm-hover-bg);
+	border-color: var(--slm-hover-border);
+}
+
+html.friendsui-container .friendlist .friendGroup .groupName .groupCount {
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size);
+	font-weight: normal;
+	line-height: 22px;
+	margin: 0;
+}
+
+/* Thin separator rule to the right of the title, like the 2009 list. */
+html.friendsui-container .friendlist .friendGroup .groupName hr {
+	flex: 1 1 auto;
+	height: 1px;
+	margin: 0 0 0 4px;
+	border: 0;
+	background: var(--slm-separator);
+	opacity: 1;
+}
+
+/* Expander: a Windows 7 tree triangle instead of Steam's +/- circle. */
+html.friendsui-container .friendlist .friendGroup .ExpandPlusMinus {
+	width: 9px;
+	height: 9px;
+	flex: none;
+	margin: 0;
+	background: url("../../assets/icons/tree-open.svg") center / 9px 9px no-repeat;
+}
+
+html.friendsui-container .friendlist .friendGroup .ExpandPlusMinus > svg {
+	display: none;
+}
+
+html.friendsui-container .friendlist .friendGroup .groupName:has(.groupCount.collapsed) .ExpandPlusMinus,
+html.friendsui-container .friendlist .friendGroup.collapsed .ExpandPlusMinus {
+	background-image: url("../../assets/icons/tree-closed.svg");
+}
+
+html.friendsui-container .friendlist .friendGroup .gameGroupContainer {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: auto;
+	height: auto;
+	padding: 0;
+	background: none;
+}
+
+/* Sort-by toggle in the Offline header. */
+html.friendsui-container .friendlist .friendGroup .SortByRecent {
+	width: 20px;
+	height: 20px;
+	opacity: 0.8;
+}
+
+html.friendsui-container .friendlist .friendGroup .SortByRecent .SVGIcon_Button * {
+	stroke: #4a6787;
+}

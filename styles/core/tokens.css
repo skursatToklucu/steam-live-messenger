@@ -1,0 +1,161 @@
+/*
+ * Steam Live Messenger — design tokens (Messenger 2009 reference palette)
+ *
+ * Every colour, font, size, border and shadow used by the theme lives here.
+ * Structural stylesheets only ever read these variables, so a variant
+ * (styles/themes/<variant>/variant.css) is just a set of overrides.
+ *
+ * Defaults are declared on :where(:root) (specificity 0) on purpose:
+ * Millennium injects setting/variant stylesheets *before* this file, so the
+ * variants use plain :root and still win.
+ */
+:where(:root) {
+	/* ---- Typography ------------------------------------------------- */
+	--slm-font: "Segoe UI", Tahoma, "Lucida Grande", Verdana, sans-serif;
+	--slm-font-ui: Tahoma, "Segoe UI", Verdana, sans-serif;
+	--slm-font-size: 12px;
+	--slm-font-size-small: 11px;
+	--slm-font-size-name: 15px;
+	--slm-line: 1.35;
+
+	/* ---- Text -------------------------------------------------------- */
+	--slm-text: #000000;
+	--slm-text-soft: #333333;
+	--slm-text-muted: #6d6d6d;
+	--slm-text-faint: #9a9a9a;
+	--slm-text-link: #0066cc;
+	--slm-text-group: #1b3f6b;
+	--slm-text-on-glass: #10253f;
+
+	/* ---- Surfaces ---------------------------------------------------- */
+	--slm-surface: #ffffff;
+	--slm-surface-alt: #f6f9fc;
+	--slm-surface-pane: #eef4fb;
+	--slm-border: #a5bcd6;
+	--slm-border-soft: #d5e1ee;
+	--slm-border-strong: #6d87a8;
+	--slm-separator: linear-gradient(90deg, #c6d6e8 0%, #e7eef6 70%, rgba(231, 238, 246, 0) 100%);
+
+	/* ---- Aero frame & title bar -------------------------------------- */
+	--slm-frame: linear-gradient(180deg, #e5eef9 0%, #cfdff2 45%, #bcd2ec 50%, #c9dcf1 100%);
+	--slm-frame-inactive: linear-gradient(180deg, #edf1f6 0%, #dfe6ee 50%, #e7ecf2 100%);
+	--slm-frame-edge: #7e98b8;
+	--slm-frame-glint: rgba(255, 255, 255, 0.75);
+
+	/* ---- Header "scene" (original abstract artwork, CSS only) -------- */
+	--slm-scene:
+		radial-gradient(120% 90% at 92% -20%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 55%),
+		radial-gradient(60% 120% at 18% 130%, rgba(120, 190, 240, 0.45) 0%, rgba(120, 190, 240, 0) 70%),
+		radial-gradient(40% 70% at 70% 120%, rgba(160, 215, 120, 0.35) 0%, rgba(160, 215, 120, 0) 70%),
+		linear-gradient(180deg, #bfe0f9 0%, #d9eefc 55%, #f3faff 100%);
+	--slm-scene-swirl:
+		radial-gradient(closest-side, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.55) 80%, rgba(255, 255, 255, 0) 84%);
+
+	/* ---- Rows, hover, selection (Windows 7 explorer-style) ----------- */
+	--slm-hover-bg: linear-gradient(180deg, #fafcfe 0%, #e8f2fd 100%);
+	--slm-hover-border: #b8d6fb;
+	--slm-select-bg: linear-gradient(180deg, #e3effd 0%, #c4ddfc 100%);
+	--slm-select-border: #84acdd;
+	--slm-row-radius: 3px;
+
+	/* ---- Buttons ----------------------------------------------------- */
+	--slm-button-bg: linear-gradient(180deg, #f6f6f6 0%, #ebebeb 49%, #dddddd 50%, #cfcfcf 100%);
+	--slm-button-bg-hover: linear-gradient(180deg, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
+	--slm-button-bg-active: linear-gradient(180deg, #e5f4fc 0%, #c4e5f6 49%, #98d1ef 50%, #6db9e5 100%);
+	--slm-button-border: #707070;
+	--slm-button-border-hover: #3c7fb1;
+	--slm-button-radius: 3px;
+	--slm-icon: #3d6a99;
+
+	/* ---- Context menus (Windows 7) ------------------------------------ */
+	--slm-menu-bg: #f5f6f7;
+	--slm-menu-border: #979797;
+	--slm-menu-radius: 0;
+	--slm-menu-pad: 2px;
+	--slm-menu-item-radius: 3px;
+	--slm-menu-separator: #d7d7d7;
+
+	/* ---- Dialogs (Windows 7 "main instruction") ---------------------- */
+	--slm-dialog-bg: linear-gradient(180deg, #e4effb 0%, #ffffff 120px);
+	--slm-dialog-title: #1e3287;
+	--slm-dialog-title-size: 17px;
+	--slm-dialog-title-weight: normal;
+	--slm-toolbar-bg: linear-gradient(180deg, #fbfdff 0%, #edf3fa 50%, #e2ebf5 51%, #e9f0f8 100%);
+
+	/* ---- Presence (status-coloured glossy frames and orbs) ----------- */
+	--slm-online: #4cb013;
+	--slm-online-light: #b5f07b;
+	--slm-online-dark: #2a7a00;
+	--slm-away: #f2a21a;
+	--slm-away-light: #ffe28f;
+	--slm-away-dark: #c46f00;
+	--slm-busy: #d9301f;
+	--slm-busy-light: #ff9e8f;
+	--slm-busy-dark: #9d1206;
+	--slm-offline: #a3acb5;
+	--slm-offline-light: #f1f3f5;
+	--slm-offline-dark: #7b848d;
+	--slm-ingame: var(--slm-online);
+	--slm-ingame-light: var(--slm-online-light);
+	--slm-ingame-dark: var(--slm-online-dark);
+
+	/* ---- Display pictures ------------------------------------------- */
+	--slm-dp-radius: 5px;
+	--slm-dp-frame: 3px;
+	--slm-dp-self: 56px;
+	--slm-dp-contact: 30px;
+	--slm-dp-convo: 96px;
+
+	/* ---- Conversation ------------------------------------------------ */
+	--slm-says-color: #707070;
+	--slm-msg-color: #000000;
+	--slm-msg-indent: 12px;
+	--slm-chat-bg: #ffffff;
+	--slm-input-bg: #ffffff;
+	--slm-input-border: #a9bdd4;
+	--slm-statusbar-bg: linear-gradient(180deg, #f4f8fc 0%, #e4ecf5 100%);
+	--slm-statusbar-text: #4b5a6a;
+
+	/* ---- Notifications ---------------------------------------------- */
+	--slm-toast-bg: linear-gradient(180deg, #ffffff 0%, #f1f7fe 60%, #dcebfa 100%);
+	--slm-toast-border: #7a9cc4;
+	--slm-toast-title: linear-gradient(180deg, #d9e9fa 0%, #b9d4f1 100%);
+	--slm-toast-shadow: 0 2px 10px rgba(0, 30, 70, 0.35);
+
+	/* ---- Scrollbars (Windows 7 classic) ----------------------------- */
+	--slm-scroll-track: #f0f0f0;
+	--slm-scroll-thumb: linear-gradient(90deg, #f4f4f4 0%, #e5e5e5 45%, #d6d6d6 100%);
+	--slm-scroll-thumb-hover: linear-gradient(90deg, #e3f4fc 0%, #c6e7f8 45%, #a9d9f3 100%);
+	--slm-scroll-thumb-border: #a3a3a3;
+	--slm-scroll-thumb-border-hover: #3c7fb1;
+
+	/* ---- Motion ------------------------------------------------------ */
+	--slm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--slm-motion: 1;
+
+	/* ---- Feature flags (overridden by styles/settings/flags/*.css) --- */
+	--slm-opt-sounds: 1;
+	--slm-opt-notifications: 1;
+	--slm-opt-nudge: 1;
+	--slm-opt-emoticons: 1;
+	--slm-opt-reduced-motion: 0;
+	--slm-opt-compact: 0;
+	--slm-variant: messenger-2009;
+
+	/* ---- Music (media bridge) ---------------------------------------- */
+	--slm-music-scope: evolution;
+	--slm-music-status: 1;
+	--slm-music-hide-paused: 0;
+	--slm-music-artwork: 1;
+	--slm-music-controls: 1;
+	--slm-music-progress: 1;
+	--slm-music-hide-idle: 1;
+	--slm-music-source: auto;
+	--slm-music-format: artist-track;
+	--slm-music-bg: #ffffff;
+	--slm-music-border: #b9cde0;
+	--slm-music-art: 54px;
+	--slm-music-icon: #375d78;
+	--slm-music-accent: #2f7fd6;
+	--slm-spotify: #1db954;
+}

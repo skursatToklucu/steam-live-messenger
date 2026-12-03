@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a nostalgic detail or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Which Messenger feature or detail does it recreate?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Ground rules
+      options:
+        - label: It only changes how Steam looks locally; it doesn't send hidden data to other people.
+          required: true
+        - label: It doesn't need Microsoft artwork or sounds.
+          required: true

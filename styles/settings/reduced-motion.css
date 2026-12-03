@@ -1,0 +1,17 @@
+/* Setting "Reduced motion" = Always reduce. Mirrors the media query block in styles/core/motion.css. */
+:root {
+	--slm-opt-reduced-motion: 1;
+}
+
+html.slm-nudge-shake .popup_chat_frame.fullheight > * {
+	animation: none !important;
+}
+
+.slm-popup,
+.slm-popup--leaving {
+	animation-duration: 1ms !important;
+}
+
+html.friendsui-container .popup_chat_frame * {
+	transition-duration: 1ms !important;
+}

@@ -1,0 +1,92 @@
+/*
+ * Classic bottom toolbar. Steam's .friendListFooter is the host; the
+ * buttons themselves are injected by scripts/modules/toolbar.js and only
+ * forward clicks to Steam's own controls.
+ */
+html.friendsui-container .friendListFooter {
+	height: 30px;
+	min-height: 30px;
+	margin: 0 5px 5px 5px;
+	background: var(--slm-toolbar-bg);
+	border: 1px solid var(--slm-border-strong);
+	border-top-color: var(--slm-border);
+	border-radius: 0 0 5px 5px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	display: flex;
+	align-items: center;
+}
+
+html.friendsui-container .friendListFooter > .flexRowCentered {
+	flex: 0 0 auto;
+}
+
+.slm-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	height: 100%;
+	padding: 0 4px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.slm-toolbar__spacer {
+	flex: 1 1 auto;
+}
+
+.slm-tbtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 22px;
+	min-width: 24px;
+	padding: 0 4px;
+	border: 1px solid transparent;
+	border-radius: var(--slm-button-radius);
+	background: none;
+	color: var(--slm-text-soft);
+	font: var(--slm-font-size) var(--slm-font);
+	cursor: default;
+	white-space: nowrap;
+}
+
+.slm-tbtn:hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+	color: var(--slm-text);
+}
+
+.slm-tbtn:active,
+.slm-tbtn[aria-pressed="true"] {
+	background: var(--slm-button-bg-active);
+	border-color: #2c628b;
+}
+
+/* A button whose Steam action isn't available right now (e.g. Voice with
+   an offline friend): greyed out, no hover; its tooltip says why. */
+html.friendsui-container :is(.slm-actionbar, .slm-toolbar, .slm-formatbar) .slm-tbtn:disabled,
+html.friendsui-container :is(.slm-actionbar, .slm-toolbar, .slm-formatbar) .slm-tbtn:disabled:hover {
+	opacity: 0.45;
+	background: none;
+	border-color: transparent;
+	color: var(--slm-text-soft);
+}
+
+.slm-tbtn__icon {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	background: center / 16px 16px no-repeat;
+}
+
+.slm-tbtn__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Narrow windows: icons only. */
+@media (max-width: 330px) {
+	.slm-toolbar .slm-tbtn__label {
+		display: none;
+	}
+}

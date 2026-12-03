@@ -1,0 +1,19 @@
+{
+	"name": "steam-live-messenger",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Millennium theme that turns Steam Friends & Chat into a classic 2009-era desktop messenger.",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"test": "node --test \"tests/**/*.test.mjs\"",
+		"validate": "node tools/validate.mjs",
+		"build:sounds": "python tools/build-sounds.py",
+		"build:emoticons": "python tools/build-emoticons.py",
+		"package": "python tools/package.py",
+		"check": "npm run validate && npm test"
+	}
+}

@@ -1,0 +1,49 @@
+name: Bug report
+description: Something looks or behaves wrong with the theme enabled
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove friend names and pictures from screenshots.
+        First check whether the problem also happens with Millennium → Themes → Default.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: steam
+    attributes:
+      label: Steam client build
+      description: Steam → Help → About Steam
+    validations:
+      required: true
+  - type: input
+    id: millennium
+    attributes:
+      label: Millennium version
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme version and style
+      placeholder: 0.1.0-alpha, Messenger 2009
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, Linux, Other]
+  - type: input
+    id: lang
+    attributes:
+      label: Steam language
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output (optional)
+      description: Output of `node tools/dev/cdp.mjs console "<window title>"` with Steam started using -dev
+      render: text

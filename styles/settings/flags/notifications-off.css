@@ -1,0 +1,8 @@
+/* Setting "Classic notifications" = no. */
+:root {
+	--slm-opt-notifications: 0;
+}
+
+.slm-popups {
+	display: none !important;
+}

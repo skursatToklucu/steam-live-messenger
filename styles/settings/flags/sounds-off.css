@@ -1,0 +1,4 @@
+/* Setting "Sound pack" = no. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-opt-sounds: 0;
+}

@@ -1,0 +1,94 @@
+/*
+ * Base: typography and window surfaces for Friends & Chat windows.
+ * Scope: html.friendsui-container (set by Steam on every friends/chat window).
+ */
+
+html.friendsui-container,
+html.friendsui-container body {
+	background: var(--slm-frame-edge);
+	color: var(--slm-text);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	line-height: var(--slm-line);
+	-webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Steam sets Motiva Sans on almost every node; reset the friends UI tree. */
+html.friendsui-container .popup_chat_frame,
+html.friendsui-container .popup_chat_frame :is(div, span, button, input, textarea, a) {
+	font-family: var(--slm-font);
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+/* The whole window is the Aero frame; panels sit inside it. */
+html.friendsui-container .popup_chat_frame,
+html.friendsui-container .chat_main {
+	background: var(--slm-frame);
+}
+
+html.friendsui-container body:not(.WindowFocus) .popup_chat_frame {
+	background: var(--slm-frame-inactive);
+}
+
+/* Remove Steam's dark gradients, glows and inset shadows. */
+html.friendsui-container .friendlistListContainer,
+html.friendsui-container .chatRoomListContainer,
+html.friendsui-container .ChatRoomList,
+html.friendsui-container .chatHistoryScroll,
+html.friendsui-container .ChatHistoryContainer,
+html.friendsui-container .chatWindow,
+html.friendsui-container .chatDialogs {
+	background: var(--slm-surface);
+	background-image: none;
+}
+
+html.friendsui-container :is(.FriendsListInsetShadowCtn, .statusHeaderGlow, .singleWindowFocusBar) {
+	display: none !important;
+}
+
+/* Generic Steam dialog buttons inside the friends UI. */
+html.friendsui-container .popup_chat_frame .DialogButton {
+	background: var(--slm-button-bg);
+	border: 1px solid var(--slm-button-border);
+	border-radius: var(--slm-button-radius);
+	color: var(--slm-text);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+	font-size: var(--slm-font-size);
+}
+
+html.friendsui-container .popup_chat_frame .DialogButton:hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+	color: var(--slm-text);
+}
+
+/* Steam's SVG icons are white by default; make them readable on light UI. */
+html.friendsui-container .popup_chat_frame .SVGIcon_Button {
+	color: #4a6787;
+	fill: currentColor;
+}
+
+/* Resize grip: classic dotted Windows grip. */
+html.friendsui-container .window_resize_grip {
+	background:
+		radial-gradient(circle at 1.5px 1.5px, #8aa0b8 1px, transparent 1.3px) 0 0 / 4px 4px;
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+	width: 14px !important;
+	height: 14px !important;
+	right: 2px;
+	bottom: 2px;
+	opacity: 0.9;
+}
+
+/* Text selection like Windows 7. */
+html.friendsui-container ::selection {
+	background: #3399ff;
+	color: #ffffff;
+}
+
+/* Keyboard focus ring (accessibility): keep it visible but classic. */
+html.friendsui-container .popup_chat_frame :focus-visible {
+	outline: 1px dotted #000000;
+	outline-offset: -2px;
+}

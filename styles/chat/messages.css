@@ -1,0 +1,154 @@
+/*
+ * Messages in the classic format:
+ *
+ *   Geralt says (21:50):
+ *       Toss a coin to your witcher
+ *
+ * Only presentation changes; Steam's message DOM, copy/paste data
+ * (data-copytext), reactions and context menus are untouched.
+ */
+html.friendsui-container .chatHistory {
+	padding: 6px 10px 10px 10px;
+	font-size: var(--slm-font-size);
+}
+
+html.friendsui-container .ChatMessageBlock {
+	margin: 0 0 6px 0;
+	padding: 0;
+	background: none;
+}
+
+/* Speaker line: "Name says (time):" in grey, no avatar. */
+html.friendsui-container .ChatMessageBlock .ChatSpeaker .speaker {
+	height: auto;
+	min-height: 0;
+	padding: 4px 0 1px 0;
+	align-items: baseline;
+	color: var(--slm-says-color);
+}
+
+html.friendsui-container .ChatMessageBlock .speakerAvatar,
+html.friendsui-container .ChatMessageBlock .speakerHoverArea > div:first-child,
+html.friendsui-container .ChatMessageBlock .speakerStatus {
+	display: none;
+}
+
+html.friendsui-container .ChatMessageBlock .speakerHoverArea {
+	display: inline-flex;
+	align-items: baseline;
+	padding: 0;
+	gap: 0;
+}
+
+html.friendsui-container .ChatMessageBlock .speakerName {
+	color: var(--slm-says-color) !important;
+	font-size: var(--slm-font-size);
+	font-weight: normal;
+	line-height: 16px;
+}
+
+html.friendsui-container .ChatMessageBlock .speakerName::after {
+	content: var(--slm-str-says);
+}
+
+html.friendsui-container .ChatMessageBlock .speaker:not(:has(.speakerTimeStamp)) .speakerName::after {
+	content: var(--slm-str-says) ":";
+}
+
+html.friendsui-container .ChatMessageBlock .speakerTimeStamp {
+	order: 0;
+	margin: 0 0 0 4px;
+	color: var(--slm-says-color);
+	font-size: var(--slm-font-size);
+	line-height: 16px;
+	opacity: 1;
+	visibility: visible;
+}
+
+html.friendsui-container .ChatMessageBlock .speakerTimeStamp::before {
+	content: "(";
+}
+
+html.friendsui-container .ChatMessageBlock .speakerTimeStamp::after {
+	content: "):";
+}
+
+/* Message lines: indented, black, Segoe UI 10pt. */
+html.friendsui-container .ChatMessageBlock .msg {
+	margin: 0;
+	padding: 1px 4px 1px var(--slm-msg-indent);
+	border-radius: 2px;
+	background: none;
+}
+
+html.friendsui-container .ChatMessageBlock .msg:hover {
+	background: #f3f8fd;
+}
+
+html.friendsui-container .ChatMessageBlock .msgText {
+	padding: 0;
+	margin: 0;
+	color: var(--slm-msg-color) !important;
+	font-size: 13px;
+	line-height: 18px;
+}
+
+html.friendsui-container .ChatMessageBlock .msg.isCurrentUser .msgText {
+	color: var(--slm-msg-color) !important;
+}
+
+html.friendsui-container .ChatMessageBlock .msgText a {
+	color: var(--slm-text-link);
+	text-decoration: underline;
+}
+
+/* Your own name is shown in the same grey; Steam's online-colour is dropped. */
+html.friendsui-container .ChatMessageBlock .speakerName[class*="SpeakerName_"] {
+	color: var(--slm-says-color) !important;
+}
+
+/* Date divider between days. */
+html.friendsui-container .chatHistory .msg.timeDivision {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0;
+	padding: 0;
+	color: var(--slm-text-faint);
+	font-size: var(--slm-font-size-small);
+}
+
+html.friendsui-container .chatHistory .msg.timeDivision :is(.preHorizDivider, .horizDivider) {
+	height: 1px;
+	background: var(--slm-border-soft);
+	border: 0;
+}
+
+/* System / server messages (joins, leaves, invites). */
+html.friendsui-container .chatHistory .ServerMessage,
+html.friendsui-container .chatHistory .serverMsg {
+	color: var(--slm-text-muted);
+	font-style: italic;
+}
+
+/* Reactions row keeps Steam's behaviour, lighter look. */
+html.friendsui-container .ChatMessageBlock .Addons .AddReactionIcon {
+	color: #7b8a99;
+}
+
+/* Inline images / embeds get a thin classic border. */
+html.friendsui-container .ChatMessageBlock :is(.chatImage, .chatImageFull, .ChatImage) img {
+	border: 1px solid var(--slm-border-soft);
+	border-radius: 2px;
+}
+
+/* "Jump to latest" bar. */
+html.friendsui-container .ScrollToBottomButton {
+	background: var(--slm-toolbar-bg);
+	border-top: 1px solid var(--slm-border);
+	color: var(--slm-text-link);
+}
+
+html.friendsui-container .LoadingOlderMessages {
+	color: var(--slm-text-faint);
+}

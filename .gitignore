@@ -1,0 +1,15 @@
+# Release archives (anchored: on case-insensitive file systems a bare
+# "dist/" would also hide plugin/.millennium/Dist/)
+/dist/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Written by Millennium into installed themes (update tracking)
+metadata.json
+
+# Built by helper/build.ps1 (source is in helper/src)
+plugin/bin/
+
+__pycache__/

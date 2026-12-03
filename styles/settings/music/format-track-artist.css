@@ -1,0 +1,4 @@
+/* Setting Status format: Track — Artist. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-format: track-artist;
+}

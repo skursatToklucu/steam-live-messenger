@@ -1,0 +1,26 @@
+name: Steam update broke something
+description: A new Steam client build changed the Friends/Chat markup
+labels: [compatibility]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: New Steam build (Help → About Steam)
+    validations:
+      required: true
+  - type: input
+    id: last
+    attributes:
+      label: Last build where it worked (if known)
+  - type: textarea
+    id: broken
+    attributes:
+      label: What broke?
+      description: Which part (header, rows, chat, composer…) and how. Screenshots welcome, with names removed.
+    validations:
+      required: true
+  - type: textarea
+    id: selectors
+    attributes:
+      label: Selectors that changed (optional)
+      description: Compare with docs/COMPATIBILITY.md if you can inspect the DOM.

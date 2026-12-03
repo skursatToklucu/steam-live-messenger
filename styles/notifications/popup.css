@@ -1,0 +1,133 @@
+/*
+ * Classic notification pop-ups (in the Friends list window, bottom-right):
+ * white-to-blue panel, glossy title strip, display picture and one line of
+ * text — "Geralt has just signed in."
+ */
+.slm-popups {
+	position: fixed;
+	right: 12px;
+	bottom: 40px;
+	z-index: 2000;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	pointer-events: none;
+}
+
+.slm-popup {
+	width: 236px;
+	pointer-events: auto;
+	background: var(--slm-toast-bg);
+	border: 1px solid var(--slm-toast-border);
+	border-radius: 5px;
+	box-shadow: var(--slm-toast-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+	color: var(--slm-text);
+	font: var(--slm-font-size) / 1.35 var(--slm-font);
+	overflow: hidden;
+	cursor: pointer;
+	animation: slm-popup-in 280ms var(--slm-ease) both;
+}
+
+.slm-popup--leaving {
+	animation: slm-popup-out 240ms ease-in both;
+}
+
+.slm-popup__title {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	height: 20px;
+	padding: 0 3px 0 6px;
+	background: var(--slm-toast-title);
+	border-bottom: 1px solid rgba(122, 156, 196, 0.6);
+	color: var(--slm-text-on-glass);
+	font-size: var(--slm-font-size-small);
+}
+
+.slm-popup__brand {
+	width: 13px;
+	height: 13px;
+}
+
+.slm-popup__app {
+	flex: 1;
+}
+
+.slm-popup__close {
+	width: 16px;
+	height: 14px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	background: url("../../assets/icons/caption-close.svg") center / 9px 8px no-repeat;
+	filter: grayscale(1) brightness(0.6);
+	cursor: default;
+}
+
+.slm-popup__close:hover {
+	filter: none;
+	background-color: #e0451f;
+	border-color: #8a1600;
+}
+
+.slm-popup__body {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 9px 10px 11px 9px;
+	min-height: 52px;
+}
+
+.slm-popup__dp {
+	--slm-c: var(--slm-online);
+	--slm-l: var(--slm-online-light);
+	--slm-d: var(--slm-online-dark);
+	flex: none;
+	width: 40px;
+	height: 40px;
+	padding: 2px;
+	border-radius: 4px;
+	background: linear-gradient(180deg, var(--slm-l) 0%, var(--slm-c) 50%, var(--slm-d) 100%);
+	border: 1px solid var(--slm-d);
+}
+
+.slm-popup[data-presence="away"] .slm-popup__dp { --slm-c: var(--slm-away); --slm-l: var(--slm-away-light); --slm-d: var(--slm-away-dark); }
+.slm-popup[data-presence="offline"] .slm-popup__dp { --slm-c: var(--slm-offline); --slm-l: var(--slm-offline-light); --slm-d: var(--slm-offline-dark); }
+
+.slm-popup__dp img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 2px;
+	border: 1px solid rgba(0, 0, 0, 0.3);
+	box-sizing: border-box;
+}
+
+.slm-popup__text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.slm-popup:hover .slm-popup__text {
+	color: var(--slm-text-link);
+	text-decoration: underline;
+}
+
+@keyframes slm-popup-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes slm-popup-out {
+	to {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}

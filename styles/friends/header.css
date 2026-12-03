@@ -1,0 +1,245 @@
+/*
+ * Friends list header: your display picture, name, presence selector and
+ * "personal message" line, on an airy sky "scene".
+ */
+
+html.friendsui-container .friendListHeaderContainer {
+	background: var(--slm-frame);
+	padding-top: 28px;
+	box-shadow: none;
+	border: 0;
+}
+
+html.friendsui-container .currentUserContainer {
+	position: relative;
+	margin: 0 5px;
+	min-height: 78px;
+	height: auto;
+	background: var(--slm-scene);
+	border: 1px solid var(--slm-border-strong);
+	border-bottom: 0;
+	border-radius: 5px 5px 0 0;
+	overflow: hidden;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Original decorative swirl: concentric soft rings, drawn with gradients. */
+html.friendsui-container .currentUserContainer::after {
+	content: "";
+	position: absolute;
+	right: -60px;
+	top: -90px;
+	width: 260px;
+	height: 260px;
+	background:
+		var(--slm-scene-swirl) 0 0 / 100% 100%,
+		var(--slm-scene-swirl) 40px 40px / 180px 180px no-repeat,
+		var(--slm-scene-swirl) 80px 80px / 100px 100px no-repeat;
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+html.friendsui-container .currentUserContainer .AvatarAndUser {
+	position: relative;
+	z-index: 1;
+	height: auto;
+	padding: 9px 10px 9px 10px;
+	gap: 10px;
+	align-items: center;
+}
+
+/* ---- Display picture with status-coloured glossy frame -------------- */
+html.friendsui-container .currentUserAvatar {
+	--slm-c: var(--slm-online);
+	--slm-l: var(--slm-online-light);
+	--slm-d: var(--slm-online-dark);
+	position: relative;
+	flex: none;
+	width: calc(var(--slm-dp-self) + 2 * var(--slm-dp-frame) + 2px);
+	height: calc(var(--slm-dp-self) + 2 * var(--slm-dp-frame) + 2px);
+	padding: var(--slm-dp-frame);
+	margin: 0;
+	top: 0;
+	border-radius: calc(var(--slm-dp-radius) + 2px);
+	background: linear-gradient(180deg, var(--slm-l) 0%, var(--slm-c) 48%, var(--slm-d) 100%);
+	border: 1px solid var(--slm-d);
+	box-shadow:
+		0 1px 3px rgba(0, 40, 90, 0.35),
+		inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	box-sizing: border-box;
+}
+
+/* Gloss highlight across the top half of the frame. */
+html.friendsui-container .currentUserAvatar::after {
+	content: "";
+	position: absolute;
+	inset: 1px 1px 50% 1px;
+	border-radius: var(--slm-dp-radius) var(--slm-dp-radius) 40% 40% / var(--slm-dp-radius) var(--slm-dp-radius) 12px 12px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.1) 100%);
+	pointer-events: none;
+	z-index: 2;
+}
+
+html.friendsui-container .currentUserAvatar .avatarHolder,
+html.friendsui-container .currentUserAvatar .avatarHolder img.avatar {
+	width: 100% !important;
+	height: 100% !important;
+	border-radius: var(--slm-dp-radius);
+}
+
+html.friendsui-container .currentUserAvatar .avatarHolder img.avatar {
+	border: 1px solid rgba(0, 0, 0, 0.35);
+	box-sizing: border-box;
+	background: #ffffff;
+	object-fit: cover;
+}
+
+html.friendsui-container .currentUserAvatar :is(.avatarStatus, .avatarFrame) {
+	display: none;
+}
+
+/* Presence → frame colour. Steam exposes presence as classes. */
+html.friendsui-container .currentUserContainer.ingame .currentUserAvatar {
+	--slm-c: var(--slm-ingame);
+	--slm-l: var(--slm-ingame-light);
+	--slm-d: var(--slm-ingame-dark);
+}
+
+html.friendsui-container .currentUserContainer:has(.avatarHolder.awayOrSnooze) .currentUserAvatar {
+	--slm-c: var(--slm-away);
+	--slm-l: var(--slm-away-light);
+	--slm-d: var(--slm-away-dark);
+}
+
+html.friendsui-container .currentUserContainer.offline .currentUserAvatar {
+	--slm-c: var(--slm-offline);
+	--slm-l: var(--slm-offline-light);
+	--slm-d: var(--slm-offline-dark);
+}
+
+html.friendsui-container .currentUserContainer:has(.SVGIcon_DoNotDisturb) .currentUserAvatar {
+	--slm-c: var(--slm-busy);
+	--slm-l: var(--slm-busy-light);
+	--slm-d: var(--slm-busy-dark);
+}
+
+/* ---- Name + presence selector --------------------------------------- */
+html.friendsui-container .currentUserContainer .labelHolder {
+	height: auto;
+	min-width: 0;
+	gap: 2px;
+	justify-content: center;
+}
+
+html.friendsui-container .currentUserContainer .statusAndName {
+	align-items: baseline;
+	margin: 0;
+	gap: 0;
+	min-width: 0;
+}
+
+html.friendsui-container .currentUserContainer .playerName {
+	color: var(--slm-text) !important;
+	font-size: var(--slm-font-size-name);
+	font-weight: normal;
+	text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+	flex: 0 1 auto;
+}
+
+/* "(Available)" — the presence selector. Clicking it opens Steam's own
+   status menu (the JS module forwards the click; CSS alone still shows it). */
+html.friendsui-container .currentUserContainer .statusAndName::after {
+	content: "(" var(--slm-str-available) ")";
+	order: 2;
+	flex: none;
+	margin-inline-start: 5px;
+	color: var(--slm-text-soft);
+	font-size: var(--slm-font-size);
+	white-space: nowrap;
+}
+
+html.friendsui-container .currentUserContainer:has(.avatarHolder.awayOrSnooze) .statusAndName::after {
+	content: "(" var(--slm-str-away) ")";
+}
+
+html.friendsui-container .currentUserContainer.offline .statusAndName::after {
+	content: "(" var(--slm-str-offline) ")";
+}
+
+html.friendsui-container .currentUserContainer:has(.SVGIcon_DoNotDisturb) .statusAndName::after {
+	content: "(" var(--slm-str-busy) ")";
+}
+
+/* Clicking the name or "(Available)" is a click on Steam's own status
+   button: its ::before stretches over the whole name line. No synthetic
+   events are involved, so Steam's menu opens exactly as it normally does. */
+html.friendsui-container .currentUserContainer .statusAndName {
+	position: relative;
+	cursor: pointer;
+}
+
+html.friendsui-container .currentUserContainer .statusAndName .ContextMenuButton::before {
+	content: "";
+	position: absolute;
+	inset: -2px 0 -2px 0;
+}
+
+html.friendsui-container .currentUserContainer .statusAndName .ContextMenuButton {
+	position: static;
+	order: 3;
+	width: 14px;
+	height: 14px;
+	margin-inline-start: 2px;
+	align-self: center;
+	opacity: 1;
+}
+
+html.friendsui-container .currentUserContainer .ContextMenuButton .SVGIcon_Button {
+	width: 9px;
+	height: 6px;
+	color: #000000;
+	fill: #000000;
+}
+
+html.friendsui-container .currentUserContainer .statusAndName:hover::after {
+	text-decoration: underline;
+	color: var(--slm-text-link);
+}
+
+/* Snooze "zZz" and DND badge stay, but tinted for a light background. */
+html.friendsui-container .currentUserContainer .SnoozeZ {
+	color: var(--slm-away-dark);
+}
+
+/* ---- "Personal message" line: shows the game you're playing --------- */
+html.friendsui-container .currentUserContainer .richPresenceContainer {
+	min-width: 0;
+}
+
+html.friendsui-container .currentUserContainer .richPresenceLabel {
+	color: var(--slm-text-muted) !important;
+	font-size: var(--slm-font-size) !important;
+	font-style: normal;
+	text-shadow: none;
+}
+
+html.friendsui-container .currentUserContainer:not(.ingame) .richPresenceContainer {
+	display: none;
+}
+
+html.friendsui-container .currentUserContainer.ingame .richPresenceContainer .gameName {
+	padding-inline-start: 18px;
+	background: url("../../assets/icons/playing.svg") 0 50% / 14px 14px no-repeat;
+}
+
+/* Favourites drop zone that sits under the header. */
+html.friendsui-container .quickAccessFriends {
+	margin: 0 5px;
+	background: var(--slm-surface);
+	border-inline: 1px solid var(--slm-border-strong);
+}
+
+html.friendsui-container .quickAccessFriends .quickAccessFriendsMessage {
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size-small);
+}

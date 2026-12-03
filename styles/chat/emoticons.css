@@ -1,0 +1,28 @@
+/*
+ * Emoticon substitution (display only). scripts/modules/emoticons.js adds a
+ * .slm-emo-render sibling next to Steam's message span; the original is
+ * hidden while the render exists. Removing the render restores Steam's text.
+ */
+html.friendsui-container .msgText > span:has(+ .slm-emo-render) {
+	display: none;
+}
+
+.slm-emo-render {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.slm-emo {
+	display: inline-block;
+	width: 19px;
+	height: 19px;
+	margin: 0 1px;
+	vertical-align: -4px;
+	background: center / 19px 19px no-repeat;
+	/* keep the code text for copy/paste and screen readers, but hide it */
+	overflow: hidden;
+	white-space: nowrap;
+	text-indent: 19px;
+	color: transparent;
+	user-select: text;
+}

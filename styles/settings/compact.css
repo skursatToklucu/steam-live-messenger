@@ -1,0 +1,77 @@
+/*
+ * Setting "Compact contact list" = yes.
+ * One line per contact: presence orb, name, then the game / status in grey.
+ * Injected before friends.custom.css, so selectors carry an extra :root.
+ */
+:root {
+	--slm-opt-compact: 1;
+}
+
+html.friendsui-container:root .friendlist .friend {
+	min-height: 21px;
+	height: 21px;
+	padding: 0 6px 0 8px;
+	gap: 6px;
+}
+
+html.friendsui-container:root .friendlist .friend > div:has(> .avatarHolder) {
+	display: none;
+}
+
+html.friendsui-container:root .friendlist .friend::before {
+	content: "";
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--slm-l) 22%, var(--slm-c) 60%, var(--slm-d) 100%);
+	box-shadow: 0 0 0 1px var(--slm-d);
+}
+
+html.friendsui-container:root .friendlist .friend .labelHolder {
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0;
+	height: 21px;
+}
+
+html.friendsui-container:root .friendlist .friend .statusAndName {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+html.friendsui-container:root .friendlist .friend .richPresenceContainer {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	height: 21px;
+	overflow: hidden;
+}
+
+html.friendsui-container:root .friendlist .friend .richPresenceContainer::before {
+	content: "\2013";
+	margin: 0 5px;
+	color: var(--slm-text-faint);
+}
+
+html.friendsui-container:root .friendlist .friend .richPresenceLabel {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: var(--slm-font-size) !important;
+}
+
+html.friendsui-container:root .friendlist .friend .richPresenceContainer .richPresenceLabel:not(:first-child) {
+	display: none;
+}
+
+html.friendsui-container:root .friendlist .friend.offline .richPresenceContainer {
+	display: none;
+}

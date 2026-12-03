@@ -1,0 +1,99 @@
+/*
+ * Variant: Messenger 7.5 (classic, early preview).
+ *
+ * Same structure as the 2009 reference; only tokens and a handful of
+ * structural differences change. Injected by Millennium *before* the main
+ * stylesheet, so token overrides use :root (beats :where(:root)) and
+ * structural rules carry an extra :root for specificity.
+ *
+ * Differences recreated: Windows XP-era blue caption, Tahoma 8pt, saturated
+ * blue header band, bold group titles, display pictures on the right side of
+ * conversations.
+ */
+:root {
+	--slm-variant: messenger-75;
+	--slm-font: Tahoma, Verdana, "Segoe UI", sans-serif;
+	--slm-font-ui: Tahoma, Verdana, sans-serif;
+	--slm-font-size: 11px;
+	--slm-font-size-small: 11px;
+	--slm-font-size-name: 13px;
+
+	--slm-text-group: #0f3a85;
+	--slm-text-on-glass: #ffffff;
+	--slm-border: #7f9db9;
+	--slm-border-strong: #4a6ea9;
+	--slm-border-soft: #c3d4ea;
+
+	--slm-frame: linear-gradient(180deg, #3d95ff 0%, #0a5fd8 18%, #0553d0 60%, #0a4fc0 100%);
+	--slm-frame-inactive: linear-gradient(180deg, #a4bff0 0%, #7a9ce0 50%, #85a6e3 100%);
+	--slm-frame-edge: #0831a0;
+
+	--slm-scene:
+		radial-gradient(90% 140% at 100% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
+		linear-gradient(180deg, #a9c9f2 0%, #d5e5fa 60%, #eef5fe 100%);
+	--slm-toolbar-bg: linear-gradient(180deg, #f7faff 0%, #dbe8fa 100%);
+	--slm-hover-bg: #e3edfb;
+	--slm-hover-border: #a9c2e8;
+	--slm-select-bg: #316ac5;
+	--slm-select-border: #1c4ea3;
+	--slm-says-color: #555555;
+
+	--slm-dp-radius: 3px;
+	--slm-dp-frame: 2px;
+}
+
+/* XP-style caption: white bold title text on blue. */
+html.friendsui-container:root .friendListHeaderContainer .TitleBar .title-area-children {
+	font-weight: bold;
+	text-shadow: 1px 1px 0 rgba(0, 0, 40, 0.6);
+}
+
+html.friendsui-container:root .title-bar-actions.window-controls {
+	border: 0;
+	gap: 2px;
+	margin-top: 3px;
+	overflow: visible;
+	box-shadow: none;
+}
+
+html.friendsui-container:root .title-bar-actions .windowControlButton {
+	width: 21px;
+	height: 21px;
+	border: 1px solid #ffffff;
+	border-radius: 3px;
+	background: linear-gradient(180deg, #5f9bfd 0%, #2563e8 60%, #1c4fd0 100%);
+}
+
+html.friendsui-container:root .title-bar-actions .windowControlButton.closeButton {
+	width: 21px;
+	background: linear-gradient(180deg, #f39e7f 0%, #e2552c 60%, #c63a16 100%);
+}
+
+/* Bold group titles, like 7.5. */
+html.friendsui-container:root .friendlist .friendGroup .groupName {
+	font-weight: bold;
+}
+
+/* Display pictures on the right in conversations. */
+html.friendsui-container:root .chatWindow:has(> .slm-convo-header) {
+	grid-template-columns: minmax(0, 1fr) var(--slm-dp-col, 128px);
+}
+
+html.friendsui-container:root .chatWindow:has(> .slm-convo-header) > .ChatRoomGroupDialog_contents {
+	grid-column: 1;
+	border-inline-start: 0;
+	border-inline-end: 1px solid var(--slm-border-soft);
+}
+
+html.friendsui-container:root .chatWindow:has(> .slm-convo-header) > .slm-dp-column {
+	grid-column: 2;
+}
+
+html.friendsui-container:root .ChatTab.Active {
+	box-shadow: inset 0 2px 0 #f5a300;
+}
+
+/* XP selection: white text on blue. */
+html.friendsui-container:root .friendlist .friend:is(:focus, .gpfocus, .focus) :is(.playerName, .richPresenceLabel) {
+	color: #ffffff !important;
+}

@@ -1,0 +1,34 @@
+/*
+ * Steam Live Messenger — entry stylesheet for the Friends & Chat windows.
+ *
+ * Millennium injects this file into every window whose <html> carries the
+ * `friendsui-container` class (Friends list, chat pop-ups, docked chats).
+ * Nothing here can reach the Library, Store or Settings windows.
+ *
+ * Every rule below is additionally scoped to `html.friendsui-container`
+ * (see the `.slm-scope` notes in docs/ARCHITECTURE.md).
+ */
+@import url("styles/core/tokens.css");
+@import url("styles/core/i18n.css");
+@import url("styles/core/base.css");
+@import url("styles/core/scrollbars.css");
+@import url("styles/core/titlebar.css");
+@import url("styles/core/dialogs.css");
+@import url("styles/friends/header.css");
+@import url("styles/friends/search.css");
+@import url("styles/friends/list.css");
+@import url("styles/friends/groups.css");
+@import url("styles/friends/chatrooms.css");
+@import url("styles/friends/toolbar.css");
+@import url("styles/friends/hovercard.css");
+@import url("styles/friends/menus.css");
+@import url("styles/friends/style-switcher.css");
+@import url("styles/chat/tabs.css");
+@import url("styles/chat/conversation.css");
+@import url("styles/chat/messages.css");
+@import url("styles/chat/composer.css");
+@import url("styles/chat/emoticons.css");
+@import url("styles/chat/groupchat.css");
+@import url("styles/notifications/popup.css");
+@import url("styles/music/player.css");
+@import url("styles/core/motion.css");

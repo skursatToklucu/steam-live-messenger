@@ -1,0 +1,4 @@
+/* Setting "Hide music while paused" = yes. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-hide-paused: 1;
+}

@@ -1,0 +1,28 @@
+/*
+ * Strings rendered from CSS (`content:`). Steam sets <html lang="…"> in every
+ * Friends/Chat window, so :lang() picks the right set without JavaScript.
+ * English is the fallback for every language that has no block below.
+ * JavaScript strings live in scripts/core/i18n.js.
+ */
+:where(:root) {
+	--slm-str-says: " says";
+	--slm-str-available: "Available";
+	--slm-str-away: "Away";
+	--slm-str-busy: "Busy";
+	--slm-str-offline: "Appear offline";
+	--slm-str-search: "Search contacts...";
+	--slm-str-brand: "Steam Live Messenger";
+	--slm-str-send: "Send";
+	--slm-str-online: "Online";
+}
+
+:where(:root:lang(tr)) {
+	--slm-str-send: "Gönder";
+	--slm-str-online: "Çevrimiçi";
+	--slm-str-says: " diyor ki";
+	--slm-str-available: "Çevrimiçi";
+	--slm-str-away: "Dışarıda";
+	--slm-str-busy: "Meşgul";
+	--slm-str-offline: "Çevrimdışı görün";
+	--slm-str-search: "Kişilerde ara...";
+}

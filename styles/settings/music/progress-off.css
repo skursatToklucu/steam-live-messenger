@@ -1,0 +1,4 @@
+/* Setting "Playback progress" = no. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-progress: 0;
+}

@@ -1,0 +1,8 @@
+/* Setting "Nudge" = no. */
+:root {
+	--slm-opt-nudge: 0;
+}
+
+.slm-nudge-button {
+	display: none !important;
+}

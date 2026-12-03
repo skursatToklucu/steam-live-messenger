@@ -1,0 +1,94 @@
+/*
+ * Aero-style caption strip and Windows 7 caption buttons.
+ * Steam's .TitleBar is an absolutely positioned drag region; we shrink it to
+ * a classic 28px caption and leave the rest of the header clickable.
+ */
+html.friendsui-container .TitleBar.chatTitleBar {
+	height: 28px;
+	min-height: 28px;
+	background: none;
+	align-items: flex-start;
+}
+
+html.friendsui-container .TitleBar .title-area-highlight {
+	display: none;
+}
+
+/* Caption text + original brand glyph (friends list only). */
+html.friendsui-container .friendListHeaderContainer .TitleBar .title-area-children {
+	height: 28px;
+	display: flex;
+	align-items: center;
+	padding-inline-start: 30px;
+	color: var(--slm-text-on-glass);
+	font-size: var(--slm-font-size);
+	text-shadow: 0 0 8px #ffffff, 0 0 2px #ffffff;
+	background: url("../../assets/icons/brand.svg") 8px 6px / 16px 16px no-repeat;
+	pointer-events: none;
+}
+
+html.friendsui-container .friendListHeaderContainer .TitleBar .title-area-children::before {
+	content: var(--slm-str-brand);
+}
+
+/* Caption buttons: joined glossy strip, close button in red. */
+html.friendsui-container .title-bar-actions.window-controls {
+	height: 19px;
+	margin: 0 6px 0 0;
+	padding: 0;
+	border: 1px solid rgba(40, 60, 90, 0.75);
+	border-top: 0;
+	border-radius: 0 0 5px 5px;
+	overflow: hidden;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+	flex-direction: row-reverse;
+	align-self: flex-start;
+}
+
+html.friendsui-container .title-bar-actions .windowControlButton {
+	width: 26px;
+	height: 19px;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(214, 228, 244, 0.65) 49%, rgba(176, 199, 226, 0.75) 50%, rgba(205, 222, 242, 0.8) 100%);
+	border-inline-start: 1px solid rgba(40, 60, 90, 0.45);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+	border-radius: 0;
+}
+
+html.friendsui-container .title-bar-actions .windowControlButton.closeButton {
+	width: 43px;
+	border-inline-start: 0;
+	background: linear-gradient(180deg, #e8a493 0%, #d9826c 49%, #c4492e 50%, #d0603c 100%);
+}
+
+html.friendsui-container .title-bar-actions .windowControlButton:hover {
+	background: linear-gradient(180deg, #e5f3fb 0%, #bcdff7 49%, #79bfeb 50%, #a5d6f3 100%);
+}
+
+html.friendsui-container .title-bar-actions .windowControlButton.closeButton:hover {
+	background: linear-gradient(180deg, #f6b9a6 0%, #ec8c6f 49%, #e0451f 50%, #ec7346 100%);
+}
+
+html.friendsui-container .title-bar-actions .SVGIcon_Button {
+	display: none;
+}
+
+html.friendsui-container .title-bar-actions .title-area-icon-inner {
+	width: 13px;
+	height: 11px;
+	background: url("../../assets/icons/caption-min.svg") center / 11px 11px no-repeat;
+	filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.6));
+}
+
+html.friendsui-container .title-bar-actions .maximizeButton .title-area-icon-inner {
+	background-image: url("../../assets/icons/caption-max.svg");
+}
+
+html.friendsui-container .title-bar-actions .closeButton .title-area-icon-inner {
+	background-image: url("../../assets/icons/caption-close.svg");
+	background-size: 13px 11px;
+}

@@ -1,0 +1,169 @@
+/*
+ * Profile hover card (Steam's mini profile), shown when you hover a picture
+ * or name in the Friends list and in conversations.
+ *
+ * Steam draws it dark: the profile's own mini-profile background (video or
+ * image) behind a blurred black panel. Here it becomes a light Messenger
+ * contact card: the header "scene", your presence on the picture and name,
+ * badge and Steam level on white. Kept as Steam made them: the animated
+ * avatar frame (img.Frame), the badge icon and the level ring colours.
+ * Only presentation changes; the card's content and behaviour are Steam's.
+ */
+
+html.friendsui-container .miniProfileHoverInner.miniProfile {
+	--slm-pc: var(--slm-online);
+	--slm-pl: var(--slm-online-light);
+	--slm-pd: var(--slm-online-dark);
+	--slm-pt: var(--slm-online-text, var(--slm-online-dark));
+	background: var(--slm-card-bg, var(--slm-toast-bg));
+	border: 1px solid var(--slm-card-border, var(--slm-toast-border));
+	border-radius: var(--slm-card-radius, 5px);
+	box-shadow: var(--slm-card-shadow, var(--slm-toast-shadow));
+	color: var(--slm-text);
+	overflow: hidden;
+}
+
+html.friendsui-container .miniProfile:has(.miniProfilePlayer.ingame) {
+	--slm-pc: var(--slm-ingame);
+	--slm-pl: var(--slm-ingame-light);
+	--slm-pd: var(--slm-ingame-dark);
+	--slm-pt: var(--slm-ingame-text, var(--slm-ingame-dark));
+}
+
+html.friendsui-container .miniProfile:has(.miniProfilePlayer.awayOrSnooze) {
+	--slm-pc: var(--slm-away);
+	--slm-pl: var(--slm-away-light);
+	--slm-pd: var(--slm-away-dark);
+	--slm-pt: var(--slm-away-text, var(--slm-away-dark));
+}
+
+html.friendsui-container .miniProfile:has(.miniProfilePlayer.offline) {
+	--slm-pc: var(--slm-offline);
+	--slm-pl: var(--slm-offline-light);
+	--slm-pd: var(--slm-offline-dark);
+	--slm-pt: var(--slm-offline-text, var(--slm-text-muted));
+}
+
+/* The profile background (video or image) and its blur don't fit a light
+   card; hidden (a hidden video also stops decoding). */
+html.friendsui-container .miniProfile :is(.miniProfileVideoBackgroundContainer, .miniProfileVideoBackground, .miniProfileBackground, .miniProfileBackgroundBlur) {
+	display: none !important;
+}
+
+html.friendsui-container .miniProfile .miniProfileContent {
+	background: none;
+}
+
+/* ---- Header: picture, name, presence ----------------------------------- */
+html.friendsui-container .miniProfile .miniProfileHeader {
+	background: var(--slm-scene);
+	border-bottom: 1px solid var(--slm-border-soft);
+}
+
+html.friendsui-container .miniProfile .playerAvatar {
+	box-shadow: 0 2px 6px rgba(0, 40, 90, 0.28);
+	border-radius: var(--slm-dp-radius);
+}
+
+html.friendsui-container .miniProfile .playerAvatar .avatarStatus {
+	display: none;
+}
+
+/* No Steam frame: the presence ring, like your own display picture. With an
+   (animated) Steam frame the frame stays the decoration and presence shows
+   in the name line. */
+html.friendsui-container .miniProfile .playerAvatar:not(:has(img.Frame)) {
+	padding: 3px;
+	border-radius: calc(var(--slm-dp-radius) + 3px);
+	background: linear-gradient(180deg, var(--slm-pl) 0%, var(--slm-pc) 50%, var(--slm-pd) 100%);
+}
+
+html.friendsui-container .miniProfile .playerAvatar img.avatar {
+	border-radius: var(--slm-dp-radius);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+html.friendsui-container .miniProfile .playerAvatar:has(img.Frame) img.avatar {
+	border-radius: 0;
+	box-shadow: none;
+}
+
+html.friendsui-container .miniProfile .persona,
+html.friendsui-container .miniProfile .persona .personaName,
+html.friendsui-container .miniProfile .persona .personaNameLabel,
+html.friendsui-container .miniProfile .persona .personaAndIcons {
+	color: var(--slm-text) !important;
+	text-shadow: none;
+}
+
+html.friendsui-container .miniProfile .persona .personaName {
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size-name);
+	font-weight: normal;
+	letter-spacing: normal;
+}
+
+/* Every line under the name (status, "Away", game, rich presence). */
+html.friendsui-container .miniProfile .persona > :not(.personaAndIcons),
+html.friendsui-container .miniProfile .persona > :not(.personaAndIcons) * {
+	color: var(--slm-pt) !important;
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-weight: normal;
+	text-shadow: none;
+}
+
+html.friendsui-container .miniProfile .SnoozeZ {
+	color: var(--slm-away-dark);
+}
+
+/* ---- In game: "In game / <game>" under the header, on the light card --- */
+html.friendsui-container .miniProfile .miniProfileGameContainer {
+	background: none;
+	border-bottom: 1px solid var(--slm-border-soft);
+}
+
+html.friendsui-container .miniProfile .miniProfileGameContainer .gameContent {
+	color: var(--slm-text) !important;
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+}
+
+/* ---- Bottom: badge, Steam level, in-game details ---------------------- */
+html.friendsui-container .miniProfile .miniProfileBottom,
+html.friendsui-container .miniProfile .miniProfileBackdropBlur {
+	background: none;
+	backdrop-filter: none;
+}
+
+html.friendsui-container .miniProfile .miniProfileBottom :is(div, span) {
+	color: var(--slm-text);
+	text-shadow: none;
+}
+
+html.friendsui-container .miniProfile .featuredTitle {
+	color: var(--slm-text) !important;
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+}
+
+html.friendsui-container .miniProfile .featuredSubTitle {
+	color: var(--slm-text-muted) !important;
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size-small);
+}
+
+html.friendsui-container .miniProfile .friendPlayerLevelNum {
+	color: var(--slm-text) !important;
+}
+
+html.friendsui-container .miniProfile .mutualFriends {
+	background: var(--slm-surface-alt);
+	border-top: 1px solid var(--slm-border-soft);
+	color: var(--slm-text-muted);
+}
+
+html.friendsui-container .miniProfile .mutualFriends * {
+	color: var(--slm-text-muted);
+}

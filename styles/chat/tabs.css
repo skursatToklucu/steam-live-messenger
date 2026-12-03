@@ -1,0 +1,181 @@
+/*
+ * Conversation tabs sit in the Aero caption strip. Messenger 2009 had one
+ * window per conversation; Steam's tabs stay (they are core functionality),
+ * styled as small glossy caption tabs.
+ */
+html.friendsui-container .ChatTabs.titleBarContainer {
+	height: 34px;
+	min-height: 34px;
+	background: var(--slm-frame);
+	border: 0;
+	box-shadow: none;
+}
+
+html.friendsui-container .ChatTabs .TitleBar {
+	height: 30px;
+}
+
+html.friendsui-container .chatTabSetContainer {
+	height: 25px;
+	margin-top: 9px;
+	padding-inline: 6px 130px;
+	background: none;
+	align-items: flex-end;
+}
+
+html.friendsui-container .chatTabSetContainer .HorizontalMiniSlider,
+html.friendsui-container .chatTabSetContainer .chatTabList,
+html.friendsui-container .chatTabSetContainer .ChatTabTransitionGroup {
+	height: 25px;
+	align-items: flex-end;
+}
+
+html.friendsui-container .ChatTab {
+	height: 24px;
+	max-width: 190px;
+	margin: 0 2px 0 0;
+	padding: 0 4px 0 6px;
+	border: 1px solid var(--slm-border-strong);
+	border-bottom: 0;
+	border-radius: 5px 5px 0 0;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(225, 236, 248, 0.6) 50%, rgba(205, 222, 242, 0.7) 100%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	color: var(--slm-text-on-glass);
+}
+
+html.friendsui-container .ChatTab:hover {
+	background: linear-gradient(180deg, #f2f9ff 0%, #d9ecfb 50%, #bfe0f7 100%);
+}
+
+html.friendsui-container .ChatTab.Active {
+	background: var(--slm-surface);
+	border-color: var(--slm-border-strong);
+	box-shadow: inset 0 2px 0 var(--slm-online);
+}
+
+html.friendsui-container .ChatTab .ChatTabRow {
+	height: 22px;
+	align-items: center;
+}
+
+html.friendsui-container .ChatTab .friend,
+html.friendsui-container .ChatTab .ChatTabContent_ChatRoom {
+	height: 22px;
+	align-items: center;
+	gap: 5px;
+	background: none;
+}
+
+/* A tab carries just the contact's name, like Messenger's. Steam adds the
+   game as a second line ("twoLine"), which doesn't fit the 22 px tab; the
+   game is shown in the conversation header instead. */
+html.friendsui-container .ChatTab .labelHolder {
+	display: flex;
+	align-items: center;
+	height: 22px;
+	min-width: 0;
+	overflow: hidden;
+}
+
+html.friendsui-container .ChatTab .labelHolder > :not(.statusAndName) {
+	display: none;
+}
+
+html.friendsui-container .ChatTab .statusAndName {
+	height: auto;
+	min-width: 0;
+	align-items: center;
+}
+
+html.friendsui-container .ChatTab .avatarHolder,
+html.friendsui-container .ChatTab .avatarHolder img.avatar {
+	width: 16px !important;
+	height: 16px !important;
+	border-radius: 2px;
+}
+
+html.friendsui-container .ChatTab :is(.avatarStatus, .avatarFrame) {
+	display: none;
+}
+
+html.friendsui-container .ChatTab,
+html.friendsui-container .ChatTab :is(div, span) {
+	color: var(--slm-text);
+	opacity: 1;
+}
+
+html.friendsui-container .ChatTab .playerName,
+html.friendsui-container .ChatTab .chatTabGroupName,
+html.friendsui-container .ChatTab .chatRoomName,
+html.friendsui-container .ChatTab .ChatTabContent_ChatRoomName {
+	color: var(--slm-text) !important;
+	font-size: var(--slm-font-size);
+	font-weight: normal;
+}
+
+html.friendsui-container .ChatTab .CloseButton {
+	width: 14px;
+	height: 14px;
+	border-radius: 2px;
+	opacity: 0.7;
+}
+
+html.friendsui-container .ChatTab .CloseButton:hover {
+	opacity: 1;
+	background: linear-gradient(180deg, #f6b9a6 0%, #e0451f 100%);
+}
+
+html.friendsui-container .ChatTab .CloseButton .SVGIcon_Button {
+	width: 8px;
+	height: 8px;
+	color: #222222;
+	stroke: #222222;
+}
+
+/* Unread tab: flashes orange like a Messenger taskbar button. */
+html.friendsui-container .ChatTab:is(.ChatTabUnread, :has(.chatTabUnreadBadge)) {
+	background: linear-gradient(180deg, #fff3d0 0%, #ffd27a 50%, #f7b23b 100%);
+	border-color: #c97a00;
+}
+
+html.friendsui-container .ChatTab .chatTabUnreadBadge {
+	background: #f5a300;
+	color: #3b2500;
+	border: 1px solid #c97a00;
+}
+
+/* The tab strip scrolls sideways; never show a scrollbar there. */
+html.friendsui-container .HorizontalMiniSliderScroll::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+/* Overflow menu that appears when tabs don't fit (narrow windows). */
+html.friendsui-container .chatTabSelector {
+	align-self: flex-end;
+	width: 26px;
+	height: 22px;
+	margin: 0 0 1px 2px;
+	border: 1px solid var(--slm-border-strong);
+	border-radius: var(--slm-button-radius);
+	background: var(--slm-button-bg);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+html.friendsui-container .chatTabSelector:hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+}
+
+html.friendsui-container .chatTabSelector * {
+	background: none;
+}
+
+html.friendsui-container .chatTabSelector .SVGIcon_Button {
+	width: 12px;
+	height: 12px;
+	color: #1b3f6b;
+	fill: #1b3f6b;
+	stroke: #1b3f6b;
+}

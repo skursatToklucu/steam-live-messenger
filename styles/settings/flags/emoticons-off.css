@@ -1,0 +1,12 @@
+/* Setting "Emoticons" = no: show Steam's original text everywhere. */
+:root {
+	--slm-opt-emoticons: 0;
+}
+
+.slm-emo-render {
+	display: none !important;
+}
+
+html.friendsui-container .msgText > span:has(+ .slm-emo-render) {
+	display: inline !important;
+}

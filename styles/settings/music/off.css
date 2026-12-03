@@ -1,0 +1,4 @@
+/* Setting Music player: off. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-scope: off;
+}

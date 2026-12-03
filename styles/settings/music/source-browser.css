@@ -1,0 +1,4 @@
+/* Setting Preferred source: web browser. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-source: browser;
+}

@@ -1,0 +1,57 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sounds and emoticons are reproducible
+        run: |
+          python tools/build-sounds.py
+          python tools/build-emoticons.py
+          git diff --exit-code -- assets scripts/generated
+      - name: Static validation
+        run: node tools/validate.mjs
+      - name: Unit tests
+        run: node --test "tests/**/*.test.mjs"
+      - name: Package (theme only)
+        run: python tools/package.py --theme-only
+
+  media-helper:
+    # The helper is built with the C# compiler that ships with Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build slm-media-helper.exe
+        shell: pwsh
+        run: ./helper/build.ps1
+      - name: Smoke test --probe (server images may lack the media API)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          ./helper/build.ps1 -Console
+          ./plugin/bin/slm-media-helper.exe --probe | Out-String | ConvertFrom-Json | Out-Null
+          ./helper/build.ps1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Package (theme + Media Bridge)
+        run: python tools/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steam-live-messenger
+          path: dist/*

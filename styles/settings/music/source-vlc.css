@@ -1,0 +1,4 @@
+/* Setting Preferred source: VLC. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-source: vlc;
+}

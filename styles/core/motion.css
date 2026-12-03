@@ -1,0 +1,53 @@
+/*
+ * Motion: nudge shake, reduced-motion fallbacks.
+ * Loaded last so the reduced-motion rules win.
+ */
+html.slm-nudge-shake .popup_chat_frame.fullheight > * {
+	animation: slm-shake 750ms linear both;
+	will-change: transform;
+}
+
+html.slm-nudge-flash .chatWindow {
+	animation: slm-flash 750ms steps(2, jump-none) both;
+}
+
+@keyframes slm-shake {
+	0%, 100% { transform: translate(0, 0); }
+	8% { transform: translate(-7px, 2px); }
+	16% { transform: translate(6px, -3px); }
+	24% { transform: translate(-6px, -2px); }
+	32% { transform: translate(7px, 3px); }
+	40% { transform: translate(-5px, 2px); }
+	48% { transform: translate(5px, -2px); }
+	56% { transform: translate(-4px, 1px); }
+	64% { transform: translate(4px, -1px); }
+	72% { transform: translate(-2px, 1px); }
+	80% { transform: translate(2px, 0); }
+	90% { transform: translate(-1px, 0); }
+}
+
+@keyframes slm-flash {
+	0%, 100% { box-shadow: none; }
+	25%, 75% { box-shadow: inset 0 0 0 3px #f5a300; }
+	50% { box-shadow: inset 0 0 0 3px #ffd27a; }
+}
+
+.slm-nudge-button[disabled] {
+	opacity: 0.5;
+}
+
+/* Windows "show animations" off, or the theme's Reduced motion setting. */
+@media (prefers-reduced-motion: reduce) {
+	html.slm-nudge-shake .popup_chat_frame.fullheight > * {
+		animation: none;
+	}
+
+	.slm-popup,
+	.slm-popup--leaving {
+		animation-duration: 1ms;
+	}
+
+	html.friendsui-container .popup_chat_frame * {
+		transition-duration: 1ms !important;
+	}
+}

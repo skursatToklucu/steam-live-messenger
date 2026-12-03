@@ -1,0 +1,134 @@
+/*
+ * Friends menus:
+ *  - the ⌄ menu on a contact ("Send message", "View profile", Trade ▸,
+ *    Manage ▸…) and its sub-menus: Steam opens each as a small popup window
+ *    whose <body> carries `friendsui-container`, so Millennium loads this
+ *    theme there too;
+ *  - your status menu (Online / Away / Invisible / Offline / Do Not Disturb
+ *    / Edit profile name), drawn inside the Friends window itself, whose
+ *    <html> carries the class.
+ * Steam's other menus (Library, Store, the Steam menu bar) have `DesktopUI`
+ * instead and are not touched.
+ *
+ * Steam sizes a popup window to the menu it measured, so nothing here makes
+ * an item bigger than Steam's: single-line items stay 27 px, the outline is
+ * an inset shadow and the group separator is drawn inside the item. Looks
+ * come from tokens: Windows 7 menus in 2009 / 7.5, white and rounded in
+ * Evolution (--slm-menu-*).
+ */
+:is(html, body).friendsui-container .contextMenu {
+	background: var(--slm-menu-bg);
+	border: 0;
+	border-radius: var(--slm-menu-radius);
+	box-shadow: inset 0 0 0 1px var(--slm-menu-border);
+	color: var(--slm-text);
+	font-family: var(--slm-font);
+	overflow: hidden;
+}
+
+/* Menus inside a friends window (status menu) can cast a shadow; the menu
+   box itself takes focus when it opens, which needs no outline. */
+html.friendsui-container .contextMenu {
+	box-shadow: inset 0 0 0 1px var(--slm-menu-border), 0 6px 18px rgba(0, 30, 70, 0.22);
+}
+
+:is(html, body).friendsui-container .contextMenu:is(:focus, :focus-visible) {
+	outline: none;
+}
+
+:is(html, body).friendsui-container .contextMenu > div {
+	padding: var(--slm-menu-pad);
+}
+
+:is(html, body).friendsui-container .contextMenu :is(div, span) {
+	font-family: var(--slm-font);
+}
+
+/* One class more than Steam's own rules (which draw a line between every
+   item), so every border here is ours. */
+:is(html, body).friendsui-container .contextMenu .contextMenuItem {
+	position: relative;
+	box-sizing: border-box;
+	height: auto;
+	min-height: 27px;
+	padding: 4px 10px;
+	border: 1px solid transparent;
+	border-radius: var(--slm-menu-item-radius);
+	background: none;
+	color: var(--slm-text);
+	font-size: var(--slm-font-size);
+	line-height: 17px;
+	text-shadow: none;
+	transition: background-color 0.1s, border-color 0.1s;
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem.SubMenu {
+	padding-inline-end: 4px;
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem :is(.Label, div, span) {
+	color: inherit;
+}
+
+/* Second line under an item ("You can appear offline and still chat…"). */
+:is(html, body).friendsui-container .contextMenu .contextMenuItem > div:not([class]):not(:empty) {
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size-small);
+	line-height: 15px;
+	white-space: normal;
+}
+
+/* Group separator (Steam's .ContextMenuSeparator): a hairline inside the
+   first item of the next group. */
+:is(html, body).friendsui-container .contextMenu .ContextMenuSeparator + .contextMenuItem {
+	border-top-color: transparent;
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
+	box-shadow: inset 0 1px 0 var(--slm-menu-separator);
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem:is(:hover, .gpfocus, :focus-visible, .active) {
+	background: var(--slm-select-bg);
+	border-color: var(--slm-select-border);
+	border-radius: var(--slm-menu-item-radius);
+	box-shadow: none;
+	color: var(--slm-text);
+	outline: none;
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem:is(.disabled, [disabled]) {
+	color: var(--slm-text-faint);
+	background: none;
+	border-color: transparent;
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem .Arrow .SVGIcon_Button {
+	color: var(--slm-icon);
+	fill: var(--slm-icon);
+}
+
+/* Status menu: a ✓ on your current status, room for it on every item. */
+:is(html, body).friendsui-container .contextMenu:has(.menuChecked) .contextMenuItem {
+	padding-inline-start: 24px;
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem.menuChecked {
+	font-weight: 600;
+}
+
+:is(html, body).friendsui-container .contextMenu .contextMenuItem.menuChecked::before {
+	content: "\2713";
+	position: absolute;
+	inset-inline-start: 8px;
+	top: 4px;
+	color: var(--slm-online-dark);
+	font-weight: 700;
+}
+
+/* "Do Not Disturb" checkbox. */
+:is(html, body).friendsui-container .contextMenu .DialogCheckbox {
+	background-color: #ffffff;
+	border: 1px solid var(--slm-input-border);
+	border-radius: 3px;
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06);
+}

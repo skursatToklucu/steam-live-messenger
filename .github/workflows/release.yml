@@ -1,0 +1,53 @@
+name: Release
+
+# Runs only when a version tag is pushed (e.g. v1.0.0). Builds both packages
+# from the tagged source and creates a DRAFT release, so a maintainer can
+# check it before publishing. Versions with a suffix (v1.1.0-beta) are marked
+# as pre-releases.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: node tools/validate.mjs
+      - run: node --test "tests/**/*.test.mjs"
+      - name: Check tag matches skin.json
+        shell: pwsh
+        run: |
+          $v = (Get-Content skin.json -Raw | ConvertFrom-Json).version
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME != v$v" }
+      - name: Build media helper
+        shell: pwsh
+        run: ./helper/build.ps1
+      - run: python tools/package.py
+      - run: python tools/package.py --theme-only
+      - name: Release notes from CHANGELOG
+        shell: pwsh
+        run: |
+          $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          $lines = Get-Content CHANGELOG.md
+          $start = [Array]::FindIndex($lines, [Predicate[string]] { param($l) $l.StartsWith("## [$v]") })
+          if ($start -lt 0) { throw "CHANGELOG.md has no section for $v" }
+          $end = [Array]::FindIndex($lines, $start + 1, [Predicate[string]] { param($l) $l.StartsWith('## [') -or $l -match '^\[[^\]]+\]: ' })
+          if ($end -lt 0) { $end = $lines.Count }
+          $lines[($start + 1)..($end - 1)] | Set-Content -Encoding utf8 release-notes.md
+      - name: Draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $pre = if ($env:GITHUB_REF_NAME.Contains('-')) { @('--prerelease') } else { @() }
+          gh release create "$env:GITHUB_REF_NAME" (Get-ChildItem dist/*).FullName --draft @pre --title "Steam Live Messenger $env:GITHUB_REF_NAME" --notes-file release-notes.md

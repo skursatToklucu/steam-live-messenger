@@ -1,0 +1,341 @@
+{
+	"name": "Steam Live Messenger",
+	"author": "skursatToklucu and contributors",
+	"description": "It's 2009 again. But you're on Steam. Brings the nostalgia of MSN Messenger back to Steam: your Friends list and chats as a classic desktop messenger, three styles (Messenger 2026 Evolution, Messenger 2009, Messenger 7.5), real display pictures with presence frames, \"says:\" conversations, nudges, retro emoticons, sounds, and (with the optional Media Bridge plugin, Windows) a built-in player for Spotify and other media apps. Unofficial fan project; not affiliated with Valve, Microsoft or Spotify.",
+	"version": "1.0.0",
+	"tags": [
+		"Friends",
+		"Chat",
+		"Retro",
+		"Messenger",
+		"Music",
+		"Light"
+	],
+	"github": {
+		"owner": "skursatToklucu",
+		"repo_name": "steam-live-messenger"
+	},
+	"header_image": "https://raw.githubusercontent.com/skursatToklucu/steam-live-messenger/main/assets/brand/social-preview.png",
+	"splash_image": "https://raw.githubusercontent.com/skursatToklucu/steam-live-messenger/main/screenshots/evolution-friends.png",
+	"Patches": [
+		{
+			"MatchRegexString": ".friendsui-container",
+			"TargetCss": "friends.custom.css",
+			"TargetJs": "friends.custom.js"
+		}
+	],
+	"Conditions": {
+		"Style": {
+			"description": "Which Messenger generation to recreate. [b]2026 Evolution[/b] (default) imagines Messenger still being updated in 2026, with the built-in music player; [b]2009[/b] is the faithful recreation; [b]7.5[/b] is the older classic look (preview). You can also switch from the paint button in the Friends list header.",
+			"tab": "Appearance",
+			"default": "Messenger 2026 Evolution",
+			"values": {
+				"Messenger 2009": {},
+				"Messenger 2026 Evolution": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/themes/messenger-2026/variant.css"
+					}
+				},
+				"Messenger 7.5 (preview)": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/themes/messenger-75/variant.css"
+					}
+				}
+			}
+		},
+		"Compact contact list": {
+			"description": "One line per contact, no display pictures (like the old \"Show small icons\" view).",
+			"tab": "Appearance",
+			"default": "no",
+			"values": {
+				"yes": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/compact.css"
+					}
+				},
+				"no": {}
+			}
+		},
+		"Reduced motion": {
+			"description": "Turns off window shaking, sliding pop-ups and fades. [b]Follow Windows[/b] uses the system animation setting.",
+			"tab": "Appearance",
+			"default": "Follow Windows",
+			"values": {
+				"Follow Windows": {},
+				"Always reduce": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/reduced-motion.css"
+					}
+				}
+			}
+		},
+		"Sound pack": {
+			"description": "Plays the original retro sound pack for sign-ins, new messages and nudges. Tip: turn off Steam's own chat sounds (Steam Settings > Friends & Chat) to avoid hearing both.",
+			"tab": "Nostalgia",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/flags/sounds-off.css"
+					}
+				}
+			}
+		},
+		"Classic notifications": {
+			"description": "Shows Messenger-style pop-ups such as \"Geralt has just signed in.\" inside the Friends list window.",
+			"tab": "Nostalgia",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/flags/notifications-off.css"
+					}
+				}
+			}
+		},
+		"Nudge": {
+			"description": "Adds a Nudge button to conversations. Nudges are local only: they shake your own window and are never sent to the other person.",
+			"tab": "Nostalgia",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/flags/nudge-off.css"
+					}
+				}
+			}
+		},
+		"Emoticons": {
+			"description": "Shows text smileys such as :) ;) :D (Y) as retro emoticon pictures. Only what you see changes; messages are sent and stored as plain text.",
+			"tab": "Nostalgia",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/flags/emoticons-off.css"
+					}
+				}
+			}
+		},
+		"Music player": {
+			"description": "Shows a compact player with what you're listening to. Needs the free Media Bridge plugin from this project (Millennium > Plugins). [b]Evolution style only[/b] keeps the 2009 and 7.5 styles exactly as they were.",
+			"tab": "Music",
+			"default": "Evolution style only",
+			"values": {
+				"Evolution style only": {},
+				"Every style": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/everywhere.css"
+					}
+				},
+				"Off": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/off.css"
+					}
+				}
+			}
+		},
+		"Show what I'm listening to": {
+			"description": "Shows ♫ Artist — Track under your name, like Messenger's music status. Only you see it; Steam's own status and game activity are not changed.",
+			"tab": "Music",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/status-off.css"
+					}
+				}
+			}
+		},
+		"Hide music while paused": {
+			"description": "Hides the ♫ line under your name while playback is paused.",
+			"tab": "Music",
+			"default": "no",
+			"values": {
+				"yes": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/hide-paused.css"
+					}
+				},
+				"no": {}
+			}
+		},
+		"Album artwork": {
+			"description": "Shows the album cover in the player.",
+			"tab": "Music",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/artwork-off.css"
+					}
+				}
+			}
+		},
+		"Playback controls": {
+			"description": "Shows previous / play-pause / next buttons. Buttons the player app does not support are disabled.",
+			"tab": "Music",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/controls-off.css"
+					}
+				}
+			}
+		},
+		"Playback progress": {
+			"description": "Shows elapsed time and a progress bar (click it to seek when the app allows).",
+			"tab": "Music",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/progress-off.css"
+					}
+				}
+			}
+		},
+		"Hide player when nothing plays": {
+			"description": "Hides the player when no app is playing or paused.",
+			"tab": "Music",
+			"default": "yes",
+			"values": {
+				"yes": {},
+				"no": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/show-idle.css"
+					}
+				}
+			}
+		},
+		"Preferred media source": {
+			"description": "Which app to follow when several are open. [b]Automatic[/b] follows whatever is playing.",
+			"tab": "Music",
+			"default": "Automatic",
+			"values": {
+				"Automatic": {},
+				"Spotify": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/source-spotify.css"
+					}
+				},
+				"Media Player": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/source-mediaplayer.css"
+					}
+				},
+				"Web browser": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/source-browser.css"
+					}
+				},
+				"Apple Music": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/source-applemusic.css"
+					}
+				},
+				"VLC": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/source-vlc.css"
+					}
+				}
+			}
+		},
+		"Music status format": {
+			"description": "How the ♫ line under your name is written.",
+			"tab": "Music",
+			"default": "Artist — Track",
+			"values": {
+				"Artist — Track": {},
+				"Track — Artist": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/format-track-artist.css"
+					}
+				},
+				"Artist — Track (Album)": {
+					"TargetCss": {
+						"affects": [
+							".friendsui-container"
+						],
+						"src": "styles/settings/music/format-artist-track-album.css"
+					}
+				}
+			}
+		}
+	}
+}

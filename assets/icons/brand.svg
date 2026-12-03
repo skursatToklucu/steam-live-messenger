@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Steam Live Messenger brand glyph: original artwork (CC0). Glossy speech bubble + presence orb. -->
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd0ff"/><stop offset=".5" stop-color="#2f8ee6"/><stop offset="1" stop-color="#1658b0"/>
+    </linearGradient>
+    <radialGradient id="o" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#e6ffb8"/><stop offset=".45" stop-color="#5cc61a"/><stop offset="1" stop-color="#2a7a00"/>
+    </radialGradient>
+  </defs>
+  <path d="M5 4h17a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H13l-6 5v-5H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="url(#b)" stroke="#0e3f80" stroke-width="1.2"/>
+  <path d="M5 5.2h17a2.8 2.8 0 0 1 2.8 2.8v2.2C18 12.5 9 12.5 2.2 10.4V8A2.8 2.8 0 0 1 5 5.2z" fill="#fff" opacity=".55"/>
+  <circle cx="25" cy="24" r="6" fill="url(#o)" stroke="#1f5c00" stroke-width="1"/>
+  <ellipse cx="23.8" cy="21.6" rx="3" ry="1.8" fill="#fff" opacity=".7"/>
+</svg>

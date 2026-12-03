@@ -1,0 +1,1249 @@
+/*
+ * Variant: Messenger 2026 Evolution — "what if Windows Live Messenger had
+ * kept getting updates until 2026".
+ *
+ * Same visual language as 2009 (light Aero blues, presence-coloured display
+ * pictures, compact desktop rows), with Windows 11 type, 6–8 px radii,
+ * calmer surfaces and the integrated music player.
+ *
+ *   surfaces  #EAF3FA / #FFFFFF, title bar #B5D4ED
+ *   text      #16354E primary, #4B6276 secondary (≥ 5.6:1 on #EAF3FA)
+ *   presence  online #2A9150 · away #D9A236 · busy #D2433A
+ *             in-game #468ACB · offline #A2AAB1 (desaturated picture)
+ *   Spotify   #1DB954, only on the small ♫ source glyph
+ *
+ * Only loaded when Style = Messenger 2026 Evolution; Messenger 2009 and 7.5
+ * never see these rules. Injected before the main stylesheet: tokens use
+ * :root, structural rules carry an extra :root.
+ */
+:root {
+	--slm-variant: messenger-2026;
+
+	/* ---- Type: Windows 11 optical sizes, Segoe UI elsewhere ----------- */
+	--slm-font: "Segoe UI Variable Text", "Segoe UI", Tahoma, sans-serif;
+	--slm-font-ui: var(--slm-font);
+	--slm-font-display: "Segoe UI Variable Display", "Segoe UI", Tahoma, sans-serif;
+	--slm-font-small: "Segoe UI Variable Small", "Segoe UI", Tahoma, sans-serif;
+	--slm-font-size: 13px;
+	--slm-font-size-small: 12px;
+	--slm-font-size-name: 17px;
+	--slm-font-size-section: 11.5px;
+	--slm-line: 1.4;
+
+	--slm-text: #16354e;
+	--slm-text-soft: #24475f;
+	--slm-text-muted: #4b6276;
+	--slm-text-faint: #6c8093;
+	--slm-text-group: #2f5672;
+	--slm-text-on-glass: #16354e;
+	--slm-text-link: #1f63a8;
+
+	/* ---- Surfaces ------------------------------------------------------ */
+	--slm-surface: #eaf3fa;
+	--slm-surface-alt: #f3f8fc;
+	--slm-surface-pane: #e2edf7;
+	--slm-border: #bfd3e5;
+	--slm-border-soft: #d3e2ef;
+	--slm-border-strong: #9db8d0;
+	--slm-separator: linear-gradient(90deg, #cfdeec 0%, rgba(207, 222, 236, 0) 100%);
+
+	--slm-frame: linear-gradient(180deg, #e4f0fa 0%, #cfe3f4 46%, #b5d4ed 50%, #c3dcf1 100%);
+	--slm-frame-inactive: linear-gradient(180deg, #eef4f9 0%, #dfe9f2 50%, #e6eef5 100%);
+	--slm-frame-edge: #8fabc6;
+	--slm-scene: linear-gradient(180deg, #fbfdff 0%, #f1f7fc 55%, #eaf3fa 100%);
+	--slm-scene-swirl: none;
+	--slm-toolbar-bg: linear-gradient(180deg, #f6fafd 0%, #e6f0f8 100%);
+
+	--slm-hover-bg: linear-gradient(180deg, #f9fcfe 0%, #e8f2fa 100%);
+	--slm-hover-border: #c4d9ec;
+	--slm-select-bg: linear-gradient(180deg, #e6f1fc 0%, #d2e5f6 100%);
+	--slm-select-border: #93b8db;
+	--slm-row-radius: 7px;
+	--slm-button-radius: 6px;
+	--slm-icon: #375d78;
+
+	/* ---- Presence ------------------------------------------------------ */
+	--slm-online: #2a9150;
+	--slm-online-light: #8fdca4;
+	--slm-online-dark: #1d6f3a;
+	--slm-online-text: #1d7a3e;
+	--slm-away: #d9a236;
+	--slm-away-light: #f6d98a;
+	--slm-away-dark: #a8761a;
+	--slm-away-text: #94650f;
+	--slm-busy: #d2433a;
+	--slm-busy-light: #f4a19a;
+	--slm-busy-dark: #9e2a22;
+	--slm-busy-text: #b0302a;
+	--slm-ingame: #468acb;
+	--slm-ingame-light: #a9cdf0;
+	--slm-ingame-dark: #2c6aa6;
+	--slm-ingame-text: #2861a0;
+	--slm-offline: #a2aab1;
+	--slm-offline-light: #e3e7ea;
+	--slm-offline-dark: #7f8890;
+	--slm-offline-text: #6c8093;
+
+	/* ---- Display pictures ---------------------------------------------- */
+	--slm-dp-self: 58px;
+	--slm-dp-frame: 3px;
+	--slm-dp-contact: 34px; /* + 2 px ring each side = 38 px */
+	--slm-dp-convo: 96px;
+	--slm-dp-shadow: 0 1px 3px rgba(22, 53, 78, 0.22);
+	--slm-dp-shadow-hover: 0 2px 7px rgba(22, 53, 78, 0.3);
+
+	/* ---- Conversation -------------------------------------------------- */
+	--slm-says-color: #5a6f81;
+	--slm-msg-color: #13283a;
+	--slm-msg-indent: 14px;
+	--slm-input-border: #b7cde2;
+	--slm-statusbar-bg: linear-gradient(180deg, #f4f8fc 0%, #e6eff7 100%);
+	--slm-statusbar-text: #4b6276;
+
+	/* ---- Music --------------------------------------------------------- */
+	--slm-music-bg: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+	--slm-music-border: #c6d9ea;
+	--slm-music-icon: #375d78;
+	--slm-music-accent: #4f8bc2;
+	--slm-music-strip: #eaf3fa;
+	--slm-music-art: 56px;
+
+	--slm-scroll-track: #eef4f9;
+
+	/* ---- Profile hover card -------------------------------------------- */
+	--slm-card-bg: linear-gradient(180deg, #ffffff 0%, #f4f9fd 100%);
+	--slm-card-border: #b9d3ea;
+	--slm-card-radius: 10px;
+	--slm-card-shadow: 0 10px 28px rgba(22, 53, 78, 0.22), 0 1px 3px rgba(22, 53, 78, 0.12);
+
+	/* ---- Context menus ------------------------------------------------- */
+	--slm-menu-bg: #ffffff;
+	--slm-menu-border: #b9d3ea;
+	--slm-menu-radius: 8px;
+	--slm-menu-pad: 4px;
+	--slm-menu-item-radius: 6px;
+	--slm-menu-separator: #dbe7f2;
+
+	/* ---- Dialogs -------------------------------------------------------- */
+	--slm-dialog-bg: linear-gradient(180deg, #eef5fb 0%, #ffffff 160px);
+	--slm-dialog-title: #16354e;
+	--slm-dialog-title-size: 20px;
+	--slm-dialog-title-weight: 600;
+}
+
+/* Dialogs from the friends UI (their <body>, not <html>, has the class). */
+:root body.friendsui-container.ModalDialogBody .DialogHeader {
+	font-family: var(--slm-font-display);
+}
+
+:root body.friendsui-container.ModalDialogBody .DialogLabel {
+	color: var(--slm-text-group);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-section);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+:root body.friendsui-container.ModalDialogBody .FriendPicker label > div:not(.DialogLabel) {
+	border-color: #c3d6e8;
+	border-radius: 7px;
+}
+
+:root body.friendsui-container.ModalDialogBody .FriendPicker label > div:not(.DialogLabel):focus-within {
+	border-color: #4a8bc9;
+	box-shadow: 0 0 0 3px rgba(74, 139, 201, 0.18);
+}
+
+:root body.friendsui-container.ModalDialogBody .friend .avatarHolder img.avatar {
+	border-radius: 7px;
+}
+
+:root body.friendsui-container.ModalDialogBody .friend .playerName {
+	font-weight: 600;
+}
+
+:root body.friendsui-container.ModalDialogBody .DialogButton {
+	border-color: #c3d6e8;
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: 0 1px 2px rgba(22, 53, 78, 0.08);
+	font-weight: 600;
+}
+
+:root body.friendsui-container.ModalDialogBody .DialogButton.Primary:not(.Disabled, :disabled) {
+	border-color: #8db3d6;
+	background:
+		radial-gradient(110% 55% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
+		linear-gradient(180deg, #f3f9fe 0%, #d6e8f7 100%);
+}
+
+:root body.friendsui-container.ModalDialogBody .DialogButton:not(.Disabled, :disabled):hover {
+	border-color: #4a8bc9;
+	background:
+		radial-gradient(110% 55% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
+		linear-gradient(180deg, #eaf5fe 0%, #c5e0f5 100%);
+	box-shadow: 0 1px 4px rgba(31, 99, 168, 0.25);
+}
+
+:root body.friendsui-container.ModalDialogBody .DialogButton:is(.Disabled, :disabled) {
+	border-color: #d6e2ee;
+	background: #f1f5f9;
+	color: #8a9aa8;
+}
+
+/* Profile hover card: Evolution type and the larger ring radius. */
+html.friendsui-container:root .miniProfile .persona .personaName {
+	font-family: var(--slm-font-display);
+	font-weight: 600;
+}
+
+html.friendsui-container:root .miniProfile .persona > :not(.personaAndIcons),
+html.friendsui-container:root .miniProfile .persona > :not(.personaAndIcons) * {
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+}
+
+html.friendsui-container:root .miniProfile .playerAvatar {
+	border-radius: 9px;
+}
+
+html.friendsui-container:root .miniProfile .playerAvatar:not(:has(img.Frame)) {
+	border-radius: 12px;
+	box-shadow: 0 3px 10px rgba(22, 53, 78, 0.26);
+}
+
+html.friendsui-container:root .miniProfile .playerAvatar img.avatar {
+	border-radius: 9px;
+}
+
+html.friendsui-container:root .miniProfile .featuredTitle {
+	font-weight: 600;
+}
+
+/* =====================================================================
+ * Text rendering
+ * Steam gives every contact row `transform: scale(1) rotateX(1deg)`
+ * (.friendStatusHover). That puts each row on its own GPU layer, where
+ * Chromium can't use ClearType: the names look thinner and paler than the
+ * rest of the window. Dropping the no-op transform restores sharp text;
+ * nothing else depends on it.
+ * ===================================================================== */
+html.friendsui-container:root .friendlist .friend,
+html.friendsui-container:root .friendlist .friend.friendStatusHover {
+	transform: none;
+}
+
+/* =====================================================================
+ * Header: big framed picture, name, "● Online", "♫ Artist — Track"
+ * ===================================================================== */
+html.friendsui-container:root .currentUserContainer {
+	min-height: 86px;
+	background: var(--slm-scene);
+	border-radius: 8px 8px 0 0;
+}
+
+html.friendsui-container:root .currentUserContainer::after {
+	display: none;
+}
+
+html.friendsui-container:root .currentUserContainer .AvatarAndUser {
+	align-items: flex-start;
+	padding: 11px 40px 8px 11px; /* right: room for the style (paint) button */
+	gap: 12px;
+}
+
+html.friendsui-container:root .currentUserContainer .slm-stylebtn {
+	top: 8px;
+	right: 8px;
+}
+
+/* Presence ring: a thin glossy gradient, a white hairline, then the photo. */
+html.friendsui-container:root .currentUserAvatar {
+	width: calc(var(--slm-dp-self) + 2 * var(--slm-dp-frame));
+	height: calc(var(--slm-dp-self) + 2 * var(--slm-dp-frame));
+	padding: var(--slm-dp-frame);
+	border: 0;
+	border-radius: 11px;
+	background: linear-gradient(180deg, var(--slm-l) 0%, var(--slm-c) 52%, var(--slm-d) 100%);
+	box-shadow: 0 2px 6px rgba(22, 53, 78, 0.24), 0 0 0 1px rgba(22, 53, 78, 0.06);
+}
+
+html.friendsui-container:root .currentUserAvatar::after {
+	inset: var(--slm-dp-frame) var(--slm-dp-frame) 55% var(--slm-dp-frame);
+	border-radius: 8px 8px 40% 40% / 8px 8px 10px 10px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.friendsui-container:root .currentUserAvatar .avatarHolder,
+html.friendsui-container:root .currentUserAvatar .avatarHolder img.avatar {
+	border-radius: 8px;
+}
+
+html.friendsui-container:root .currentUserAvatar .avatarHolder img.avatar {
+	border: 0;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+html.friendsui-container:root .currentUserContainer .labelHolder {
+	padding-top: 2px;
+	gap: 1px;
+}
+
+html.friendsui-container:root .currentUserContainer .playerName {
+	font-family: var(--slm-font-display);
+	font-size: var(--slm-font-size-name);
+	font-weight: 600;
+	line-height: 23px;
+	color: var(--slm-text) !important;
+	text-shadow: none;
+}
+
+/* Presence moves from "(Available)" to its own coloured "● Online" line. */
+html.friendsui-container:root .currentUserContainer .statusAndName::after {
+	content: none;
+}
+
+html.friendsui-container:root .currentUserContainer .ContextMenuButton .SVGIcon_Button {
+	color: var(--slm-text-muted);
+	fill: var(--slm-text-muted);
+}
+
+html.friendsui-container:root .currentUserContainer .labelHolder::after {
+	content: var(--slm-str-online);
+	order: 2;
+	padding-inline-start: 14px;
+	background: radial-gradient(circle at 4.5px 50%, var(--slm-online) 0 4px, transparent 4.6px) no-repeat;
+	color: var(--slm-online-text);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+	line-height: 17px;
+}
+
+html.friendsui-container:root .currentUserContainer:has(.avatarHolder.awayOrSnooze) .labelHolder::after {
+	content: var(--slm-str-away);
+	background-image: radial-gradient(circle at 4.5px 50%, var(--slm-away) 0 4px, transparent 4.6px);
+	color: var(--slm-away-text);
+}
+
+html.friendsui-container:root .currentUserContainer.offline .labelHolder::after {
+	content: var(--slm-str-offline);
+	background-image: radial-gradient(circle at 4.5px 50%, var(--slm-offline) 0 4px, transparent 4.6px);
+	color: var(--slm-offline-text);
+}
+
+html.friendsui-container:root .currentUserContainer:has(.SVGIcon_DoNotDisturb) .labelHolder::after {
+	content: var(--slm-str-busy);
+	background-image: radial-gradient(circle at 4.5px 50%, var(--slm-busy) 0 4px, transparent 4.6px);
+	color: var(--slm-busy-text);
+}
+
+html.friendsui-container:root .currentUserContainer .richPresenceContainer {
+	order: 3;
+}
+
+html.friendsui-container:root .currentUserContainer .richPresenceLabel {
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small) !important;
+	color: var(--slm-ingame-text) !important;
+}
+
+/* "♫ Artist — Track": darker than before so it reads at a glance. */
+html.friendsui-container:root .currentUserContainer .labelHolder .slm-listening {
+	color: #34536b;
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+	line-height: 17px;
+}
+
+/* =====================================================================
+ * Music player: a white card under the profile
+ * ===================================================================== */
+html.friendsui-container:root .slm-music {
+	padding: 1px 8px 9px 8px;
+	background: var(--slm-music-strip);
+}
+
+html.friendsui-container:root .slm-music__card {
+	gap: 11px;
+	padding: 8px 26px 8px 8px;
+	border-radius: 8px;
+	box-shadow:
+		inset 0 1px 0 #ffffff,
+		0 1px 3px rgba(22, 53, 78, 0.1);
+}
+
+html.friendsui-container:root .slm-music__art {
+	border-radius: 6px;
+	border-color: rgba(22, 53, 78, 0.2);
+	box-shadow: 0 2px 6px rgba(22, 53, 78, 0.24);
+}
+
+html.friendsui-container:root .slm-music__art::after {
+	inset: 0 0 58% 0;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+}
+
+/* Title / subtitle / [controls … source] / [progress time] */
+html.friendsui-container:root .slm-music__meta {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"title title"
+		"sub sub"
+		"controls source"
+		"progress time";
+	column-gap: 8px;
+	row-gap: 0;
+	align-items: center;
+}
+
+html.friendsui-container:root .slm-music__bar {
+	display: contents;
+}
+
+html.friendsui-container:root .slm-music__title {
+	grid-area: title;
+	color: #102c42;
+	font-family: var(--slm-font);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 18px;
+}
+
+html.friendsui-container:root .slm-music__sub {
+	grid-area: sub;
+	color: var(--slm-text-muted);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+	line-height: 16px;
+}
+
+html.friendsui-container:root .slm-music__controls {
+	grid-area: controls;
+	gap: 3px;
+	margin-top: 4px;
+}
+
+html.friendsui-container:root .slm-music__source {
+	grid-area: source;
+	margin: 4px 0 0 0;
+	font-family: var(--slm-font-small);
+	color: var(--slm-text-faint);
+}
+
+html.friendsui-container:root .slm-music__time {
+	grid-area: time;
+	margin-top: 5px;
+	color: var(--slm-text-faint);
+	font-family: var(--slm-font-small);
+	font-size: 11px;
+	line-height: 12px;
+}
+
+html.friendsui-container:root .slm-music__progress {
+	grid-area: progress;
+	height: 4px;
+	margin-top: 5px;
+	border-radius: 999px;
+	background: #dde7f0;
+	box-shadow: inset 0 1px 1px rgba(22, 53, 78, 0.1);
+}
+
+html.friendsui-container:root .slm-music__progress[data-seekable="true"]:is(:hover, :focus-visible) {
+	height: 6px;
+	margin-top: 4px;
+}
+
+html.friendsui-container:root .slm-music__fill {
+	border-radius: inherit;
+	background: linear-gradient(180deg, #8cc0ea 0%, var(--slm-music-accent) 100%);
+}
+
+/* Previous / next: quiet round buttons. */
+html.friendsui-container:root .slm-music__btn {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+html.friendsui-container:root .slm-music__btn:hover:not(:disabled) {
+	background: #e4eef8;
+	border-color: #c7dbee;
+}
+
+html.friendsui-container:root .slm-music__btn:active:not(:disabled) {
+	background: #d3e4f4;
+}
+
+/* Play / pause: a soft Aero pill with a gentle highlight. */
+html.friendsui-container:root .slm-music__btn.slm-music__toggle {
+	width: 30px;
+	height: 30px;
+	margin: 0 2px;
+	border: 1px solid #9dbfdd;
+	background:
+		radial-gradient(110% 60% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+		linear-gradient(180deg, #f7fbff 0%, #dcebf8 100%);
+	box-shadow: 0 1px 2px rgba(22, 53, 78, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+	color: var(--slm-text);
+}
+
+html.friendsui-container:root .slm-music__btn.slm-music__toggle:hover:not(:disabled) {
+	border-color: #5b93c6;
+	background:
+		radial-gradient(110% 60% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+		linear-gradient(180deg, #eef6fd 0%, #c9e1f5 100%);
+	box-shadow: 0 1px 4px rgba(31, 99, 168, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+html.friendsui-container:root .slm-music__btn.slm-music__toggle:active:not(:disabled) {
+	background: linear-gradient(180deg, #d7e8f7 0%, #bcd7ee 100%);
+	box-shadow: inset 0 1px 2px rgba(22, 53, 78, 0.2);
+}
+
+html.friendsui-container:root .slm-music__btn.slm-music__collapse {
+	top: 5px;
+	right: 5px;
+	width: 18px;
+	height: 18px;
+	border-radius: 5px;
+}
+
+/* Collapsed: one line, so the grid steps aside. */
+html.friendsui-container:root .slm-music[data-collapsed="true"] .slm-music__meta {
+	display: flex;
+}
+
+html.friendsui-container:root .slm-music[data-collapsed="true"] :is(.slm-music__art, .slm-music__bar, .slm-music__progress) {
+	display: none;
+}
+
+html.friendsui-container:root .slm-music[data-collapsed="true"] .slm-music__card {
+	padding-block: 5px;
+}
+
+@media (max-width: 340px) {
+	html.friendsui-container:root .slm-music__art {
+		width: 48px;
+		height: 48px;
+	}
+
+	html.friendsui-container:root .slm-music__card {
+		gap: 9px;
+	}
+}
+
+/* =====================================================================
+ * Search row
+ * ===================================================================== */
+html.friendsui-container:root .socialTabSearchContainer {
+	height: 40px;
+	min-height: 40px;
+	background: var(--slm-surface);
+	border-top-color: var(--slm-border-soft);
+	border-bottom-color: var(--slm-border-soft);
+}
+
+html.friendsui-container:root .friendsTabButtonsContainer {
+	padding: 0 6px 0 8px;
+	gap: 6px;
+}
+
+html.friendsui-container:root .TabSearchButton {
+	height: 28px;
+	border: 1px solid #c3d6e8;
+	border-radius: 7px;
+	background: #ffffff;
+	box-shadow: inset 0 1px 2px rgba(22, 53, 78, 0.06);
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+html.friendsui-container:root .TabSearchButton:hover {
+	border-color: #8fb6da;
+}
+
+html.friendsui-container:root .TabSearchButton:focus-within {
+	border-color: #4a8bc9;
+	box-shadow: 0 0 0 3px rgba(74, 139, 201, 0.18);
+}
+
+html.friendsui-container:root .TabSearchButton:not(:has(input))::before {
+	inset-inline-start: 10px;
+	color: var(--slm-text-faint);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-style: normal;
+}
+
+html.friendsui-container:root .TabSearchButton input,
+html.friendsui-container:root .TabSearchButton input.friendSearchInput {
+	height: 26px;
+	padding: 0 10px;
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+}
+
+html.friendsui-container:root .TabSearchButton input.friendSearchInput::placeholder {
+	font-style: normal;
+}
+
+html.friendsui-container:root .TabSearchButton .searchIconButton {
+	width: 26px;
+	height: 26px;
+}
+
+html.friendsui-container:root .TabSearchButton .searchIconButton .SVGIcon_Button {
+	color: #56738c;
+}
+
+html.friendsui-container:root .TabSearchButton .searchIconButton .SVGIcon_Button * {
+	fill: #56738c;
+}
+
+html.friendsui-container:root .friendListButton.addFriendButton {
+	width: 30px;
+	height: 28px;
+	border-radius: 7px;
+}
+
+/* =====================================================================
+ * Contact list: framed picture, name, activity
+ * ===================================================================== */
+html.friendsui-container:root .friendlist .FriendsListContent,
+html.friendsui-container:root .friendlistListContainer,
+html.friendsui-container:root .chatRoomListContainer,
+html.friendsui-container:root .FriendsListChatSection {
+	background: var(--slm-surface);
+}
+
+html.friendsui-container:root .friendlistListContainer .listContentContainer {
+	padding: 0 3px 8px 3px;
+}
+
+html.friendsui-container:root .friendlist .friend {
+	min-height: 48px;
+	margin: 0 2px 1px 2px;
+	padding: 4px 8px 4px 9px;
+	gap: 10px;
+	align-items: center;
+	border-radius: var(--slm-row-radius);
+	transition: border-color 0.12s;
+}
+
+html.friendsui-container:root .friendlist .friend .avatarHolder {
+	padding: 2px;
+	border: 0;
+	border-radius: 8px;
+	background: linear-gradient(180deg, var(--slm-l) 0%, var(--slm-c) 55%, var(--slm-d) 100%);
+	box-shadow: var(--slm-dp-shadow);
+	transition: box-shadow 0.15s var(--slm-ease);
+}
+
+html.friendsui-container:root .friendlist .friend .avatarHolder::after {
+	inset: 2px 2px 58% 2px;
+	border-radius: 6px 6px 40% 40% / 6px 6px 6px 6px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+}
+
+html.friendsui-container:root .friendlist .friend .avatarHolder img.avatar {
+	border: 0;
+	border-radius: 6px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+html.friendsui-container:root .friendlist .friend:hover .avatarHolder {
+	box-shadow: var(--slm-dp-shadow-hover);
+}
+
+/* Offline: grey ring and a gently desaturated picture, still recognisable. */
+html.friendsui-container:root .friendlist .friend.offline .avatarHolder img.avatar {
+	filter: grayscale(0.65);
+	opacity: 0.88;
+}
+
+html.friendsui-container:root .friendlist .friend .labelHolder {
+	gap: 1px;
+}
+
+html.friendsui-container:root .friendlist .friend .playerName {
+	color: var(--slm-text) !important;
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+	line-height: 18px;
+}
+
+html.friendsui-container:root .friendlist .friend .richPresenceLabel {
+	color: var(--slm-text-muted) !important;
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small) !important;
+	font-weight: 400;
+	line-height: 16px;
+}
+
+html.friendsui-container:root .friendlist .friend.offline .playerName {
+	color: #50667a !important;
+}
+
+html.friendsui-container:root .friendlist .friend.offline .richPresenceLabel {
+	color: var(--slm-text-faint) !important;
+}
+
+/* In-game: just the game's name, in the in-game blue (the blue frame already
+   says "playing"). */
+html.friendsui-container:root .friendlist .friend.ingame .richPresenceLabel.gameName {
+	padding-inline-start: 0;
+	background: none;
+	color: var(--slm-ingame-text) !important;
+}
+
+html.friendsui-container:root .friendlist .friend.ingame .richPresenceContainer .richPresenceLabel:not(.gameName) {
+	padding-inline-start: 0;
+	color: var(--slm-text-muted) !important;
+}
+
+html.friendsui-container:root .friendlist .friend .SnoozeContainer .SnoozeZ {
+	color: var(--slm-away-dark);
+}
+
+html.friendsui-container:root .friendlist .unreadFriend .friend {
+	background: linear-gradient(180deg, #fffaf0 0%, #ffeec4 100%);
+	border-color: #ebc56a;
+}
+
+/* ---- Section headers: "▾ ONLINE (3)" ---------------------------------- */
+html.friendsui-container:root .friendlist .friendGroup .groupName {
+	height: 26px;
+	min-height: 26px;
+	margin: 8px 2px 2px 2px;
+	padding: 0 6px 0 7px;
+	gap: 7px;
+	border-radius: 6px;
+}
+
+html.friendsui-container:root .friendlist .friendGroup .groupName,
+html.friendsui-container:root .friendlist .friendGroup .groupName :is(div, span) {
+	color: var(--slm-text-group) !important;
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-section);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+html.friendsui-container:root .friendlist .friendGroup .groupName .groupCount {
+	color: var(--slm-text-faint) !important;
+	font-size: var(--slm-font-size-section);
+	font-weight: 600;
+	line-height: 26px;
+	letter-spacing: 0.02em;
+}
+
+html.friendsui-container:root .friendlist .friendGroup .ExpandPlusMinus {
+	background-image: url("../../../assets/icons/tri-open.svg");
+}
+
+html.friendsui-container:root .friendlist .friendGroup .groupName:has(.groupCount.collapsed) .ExpandPlusMinus,
+html.friendsui-container:root .friendlist .friendGroup.collapsed .ExpandPlusMinus {
+	background-image: url("../../../assets/icons/tri-closed.svg");
+}
+
+/* =====================================================================
+ * Group conversations: compact, and the whole title collapses them
+ * (scripts/modules/friends-chrome.js forwards a click on the title to
+ * Steam's own collapse button).
+ * ===================================================================== */
+html.friendsui-container:root .FriendsListChatSection .friendsListSectionTitle {
+	height: 30px;
+	min-height: 30px;
+	padding: 0 6px 0 9px;
+	gap: 7px;
+	background: linear-gradient(180deg, #f6fafd 0%, #e5eff8 100%);
+	border-top: 1px solid #c4d8ea;
+	border-bottom: 1px solid #d6e4f0;
+}
+
+html.friendsui-container:root .FriendsListChatSection .voiceRoomDragBar {
+	height: 30px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+html.friendsui-container:root .FriendsListChatSection .groupChatSectionTitle {
+	color: var(--slm-text-group);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-section);
+	font-weight: 600;
+	line-height: 30px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+html.friendsui-container:root .FriendsListChatSection .ToggleGroupChatList {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 4px;
+	background: url("../../../assets/icons/tri-open.svg") center / 9px 9px no-repeat;
+	cursor: pointer;
+	transition: background-color 0.12s;
+}
+
+html.friendsui-container:root .FriendsListChatSection .ToggleGroupChatList > svg {
+	display: none;
+}
+
+html.friendsui-container:root .FriendsListChatSection.Collapsed .ToggleGroupChatList {
+	background-image: url("../../../assets/icons/tri-closed.svg");
+}
+
+html.friendsui-container:root .FriendsListChatSection .ToggleGroupChatList:hover {
+	background-color: rgba(55, 93, 120, 0.12);
+}
+
+html.friendsui-container:root .ChatRoomListGroupItem {
+	margin: 0 5px 1px 5px;
+	border-radius: var(--slm-row-radius);
+}
+
+/* Compact rows (36 px instead of 46–52). Steam keeps the section at a fixed
+   stored height (240 px, capped at 250); never let it be taller than its
+   rooms, so a short list leaves no empty band. Collapsed (inline 0) wins. */
+html.friendsui-container:root .ChatRoomListGroupItem_header {
+	height: auto;
+	min-height: 30px;
+	padding: 2px 8px;
+	gap: 10px;
+}
+
+html.friendsui-container:root .FriendsListChatSection:not(.Collapsed) .chatRoomListContainer {
+	max-height: max-content !important;
+}
+
+html.friendsui-container:root .ChatRoomListGroupItem .ChatRoomGroupAvatar.Small {
+	width: 28px;
+	height: 28px;
+	min-width: 28px;
+	margin: 0;
+}
+
+/* Steam's 2×2 mosaic of members is 34 px with 6 px margins; scale it as a
+   whole so its internal layout stays Steam's. */
+html.friendsui-container:root .ChatRoomListGroupItem .ChatRoomMultiFriendAvatar.Small {
+	margin: 0;
+	zoom: 0.85;
+}
+
+html.friendsui-container:root .ChatRoomListGroupItem .chatRoomName {
+	color: var(--slm-text);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+}
+
+html.friendsui-container:root .ChatRoomListGroupItem :is(.ChatRoomMultiFriendAvatar, .chatRoomAvatar, .ChatRoomGroupAvatar) {
+	border: 1px solid #b6cde2;
+	border-radius: 7px;
+	background: #ffffff;
+	box-shadow: var(--slm-dp-shadow);
+	overflow: hidden;
+}
+
+/* Steam paints initials as gradient-clipped text with a transparent fill;
+   without that gradient only the blurred shadow showed. Plain ink instead. */
+html.friendsui-container:root .ChatRoomListGroupItem .ChatRoomGroupAvatar_initials {
+	color: #2f5672;
+	-webkit-text-fill-color: currentColor;
+	text-shadow: none;
+	font-family: var(--slm-font);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Short windows: group chats never take more than about a quarter of the
+   height (they scroll); the contact list keeps the rest. */
+@media (max-height: 860px) {
+	html.friendsui-container:root .FriendsListChatSection:not(.Collapsed) .chatRoomListContainer {
+		max-height: min(24vh, 250px) !important;
+	}
+}
+
+/* =====================================================================
+ * Bottom toolbar
+ * ===================================================================== */
+html.friendsui-container:root .friendListFooter {
+	height: 36px;
+	min-height: 36px;
+	background: linear-gradient(180deg, #eaf2f9 0%, #dbe8f3 100%);
+	border-top-color: #c4d8ea;
+	border-radius: 0 0 8px 8px;
+}
+
+html.friendsui-container:root .slm-toolbar {
+	padding: 0 6px;
+	gap: 4px;
+}
+
+html.friendsui-container:root .slm-tbtn {
+	height: 27px;
+	padding: 0 8px;
+	gap: 6px;
+	border-radius: var(--slm-button-radius);
+	color: #2f5672;
+	font-family: var(--slm-font);
+	font-size: 12.5px;
+	transition: background-color 0.12s, border-color 0.12s;
+}
+
+html.friendsui-container:root .slm-tbtn:hover {
+	background: rgba(255, 255, 255, 0.8);
+	border-color: #b3cde4;
+	color: var(--slm-text);
+}
+
+html.friendsui-container:root .slm-tbtn:is(:active, [aria-pressed="true"]) {
+	background: #d0e2f2;
+	border-color: #8fb3d4;
+}
+
+/* =====================================================================
+ * Conversation window: same type and frames
+ * ===================================================================== */
+html.friendsui-container:root .chatWindow,
+html.friendsui-container:root .chatHistoryScroll,
+html.friendsui-container:root .ChatHistoryContainer,
+html.friendsui-container:root .chatEntry {
+	background: #ffffff;
+}
+
+html.friendsui-container:root .chatWindow {
+	border-radius: 0 0 8px 8px;
+}
+
+/* Tabs */
+html.friendsui-container:root .ChatTab {
+	border-radius: 7px 7px 0 0;
+	color: var(--slm-text);
+}
+
+html.friendsui-container:root .ChatTab :is(div, span) {
+	font-family: var(--slm-font);
+	font-size: 12.5px;
+}
+
+html.friendsui-container:root .ChatTab.Active :is(div, span) {
+	font-weight: 600;
+}
+
+html.friendsui-container:root .ChatTab.Active {
+	background: #ffffff;
+	box-shadow: inset 0 2px 0 var(--slm-ingame);
+}
+
+/* Contact header */
+html.friendsui-container:root .slm-convo-header {
+	background: var(--slm-scene);
+	border-bottom-color: var(--slm-border-soft);
+}
+
+html.friendsui-container:root .slm-convo-header__who {
+	padding: 10px 14px 4px 14px;
+	gap: 9px;
+}
+
+html.friendsui-container:root .slm-convo-header__name {
+	font-family: var(--slm-font-display);
+	font-size: var(--slm-font-size-name);
+	font-weight: 600;
+	line-height: 23px;
+	color: var(--slm-text);
+	text-shadow: none;
+}
+
+html.friendsui-container:root .slm-convo-header__status {
+	margin-inline-start: 6px;
+	color: var(--slm-text-muted);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+	font-weight: 400;
+}
+
+html.friendsui-container:root .slm-convo-header__activity {
+	color: var(--slm-text-muted);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+	line-height: 17px;
+}
+
+html.friendsui-container:root .slm-convo-header__activity[data-playing="true"] {
+	padding-inline-start: 0;
+	background: none;
+	color: var(--slm-ingame-text);
+}
+
+html.friendsui-container:root .slm-actionbar {
+	gap: 4px;
+	padding: 3px 10px 7px 10px;
+}
+
+/* Display pictures: the same ring as the contact list, larger. */
+html.friendsui-container:root .slm-dp-column {
+	padding: 14px 10px 12px 10px;
+	background: linear-gradient(180deg, #f1f7fc 0%, var(--slm-surface) 100%);
+}
+
+html.friendsui-container:root .slm-dp {
+	padding: 3px;
+	border: 0;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(22, 53, 78, 0.24), 0 0 0 1px rgba(22, 53, 78, 0.05);
+}
+
+html.friendsui-container:root .slm-dp::after {
+	inset: 3px 3px 58% 3px;
+	border-radius: 9px 9px 40% 40% / 9px 9px 12px 12px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.friendsui-container:root .slm-dp img {
+	border: 0;
+	border-radius: 9px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+html.friendsui-container:root .slm-dp[data-presence="offline"] img {
+	filter: grayscale(0.65);
+}
+
+/* Messages: "Name says (time):" with the name in front, text larger. */
+html.friendsui-container:root .chatHistory {
+	padding: 8px 16px 12px 14px;
+}
+
+html.friendsui-container:root .ChatMessageBlock {
+	margin: 0 0 9px 0;
+}
+
+html.friendsui-container:root .ChatMessageBlock .ChatSpeaker .speaker {
+	padding: 5px 0 2px 0;
+}
+
+html.friendsui-container:root .ChatMessageBlock .speakerName,
+html.friendsui-container:root .ChatMessageBlock .speakerName[class*="SpeakerName_"] {
+	color: var(--slm-text) !important;
+	font-family: var(--slm-font);
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 17px;
+}
+
+html.friendsui-container:root .ChatMessageBlock .speakerName::after {
+	color: var(--slm-says-color);
+	font-weight: 400;
+}
+
+html.friendsui-container:root .ChatMessageBlock .speakerTimeStamp {
+	color: var(--slm-says-color);
+	font-family: var(--slm-font);
+	font-size: 12.5px;
+	line-height: 17px;
+}
+
+html.friendsui-container:root .ChatMessageBlock .msg {
+	padding: 2px 6px 2px var(--slm-msg-indent);
+	border-radius: 5px;
+}
+
+html.friendsui-container:root .ChatMessageBlock .msg:hover {
+	background: #f2f7fc;
+}
+
+html.friendsui-container:root .ChatMessageBlock .msgText,
+html.friendsui-container:root .ChatMessageBlock .msgText :is(span, div) {
+	color: var(--slm-msg-color) !important;
+	font-family: var(--slm-font);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+html.friendsui-container:root .chatHistory .msg.timeDivision {
+	margin: 10px 0;
+	color: var(--slm-text-faint);
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+}
+
+html.friendsui-container:root .chatHistory .msg.timeDivision :is(div, span) {
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+}
+
+/* Composer */
+html.friendsui-container:root .chatEntry {
+	border-top-color: var(--slm-border-soft);
+}
+
+html.friendsui-container:root .slm-formatbar,
+html.friendsui-container:root .chatEntry .chatEntryActionsContainer {
+	gap: 3px;
+}
+
+html.friendsui-container:root .chatEntry .chatEntryActionsContainer button {
+	border-radius: 6px;
+}
+
+html.friendsui-container:root .chatEntry form.chatEntryControls {
+	gap: 8px;
+}
+
+html.friendsui-container:root .chatEntry .chatTextarea {
+	min-height: 56px;
+	padding: 7px 10px;
+	border: 1px solid var(--slm-input-border);
+	border-radius: 8px;
+	box-shadow: inset 0 1px 2px rgba(22, 53, 78, 0.06);
+	color: var(--slm-msg-color) !important;
+	font-family: var(--slm-font);
+	font-size: 14px;
+	line-height: 20px;
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+html.friendsui-container:root .chatEntry .chatTextarea:focus {
+	border-color: #4a8bc9;
+	box-shadow: 0 0 0 3px rgba(74, 139, 201, 0.18);
+}
+
+html.friendsui-container:root .chatEntry .chatSubmitButton[type="submit"] {
+	width: 78px;
+	min-width: 78px;
+	border: 1px solid #8db3d6;
+	border-radius: 8px;
+	background:
+		radial-gradient(110% 55% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
+		linear-gradient(180deg, #f3f9fe 0%, #d6e8f7 100%);
+	box-shadow: 0 1px 2px rgba(22, 53, 78, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+html.friendsui-container:root .chatEntry .chatSubmitButton[type="submit"]::after {
+	color: var(--slm-text);
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+}
+
+html.friendsui-container:root .chatEntry .chatSubmitButton[type="submit"]:not(.disabled):hover {
+	border-color: #4a8bc9;
+	background:
+		radial-gradient(110% 55% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
+		linear-gradient(180deg, #eaf5fe 0%, #c5e0f5 100%);
+	box-shadow: 0 1px 4px rgba(31, 99, 168, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+html.friendsui-container:root .chatEntry .chatSubmitButton[type="submit"].disabled {
+	border-color: #c9d8e6;
+	background: #f1f5f9;
+	box-shadow: none;
+}
+
+html.friendsui-container:root .chatEntry .chatSubmitButton[type="submit"].disabled::after {
+	color: #8a9aa8;
+	font-weight: 600;
+}
+
+/* Group conversations: Steam's header and member list, Evolution type. */
+html.friendsui-container:root .chatRoomGroupHeader .ChatRoomMultiFriendAvatar,
+html.friendsui-container:root .chatRoomGroupHeader .ChatRoomGroupAvatar {
+	border-color: #b9d3ea;
+	border-radius: 9px;
+	background: #ffffff;
+	box-shadow: 0 2px 6px rgba(22, 53, 78, 0.22);
+}
+
+html.friendsui-container:root .chatRoomGroupHeaderName {
+	font-family: var(--slm-font-display);
+	font-size: var(--slm-font-size-name);
+	font-weight: 600;
+}
+
+html.friendsui-container:root .chatRoomGroupHeaderTagline {
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+}
+
+html.friendsui-container:root .MemberListColumn {
+	background: linear-gradient(180deg, #f6fafd 0%, var(--slm-surface) 100%);
+}
+
+html.friendsui-container:root .MemberListColumn input.friendSearchInput {
+	border-color: #c3d6e8;
+	border-radius: 7px;
+	font-family: var(--slm-font);
+}
+
+html.friendsui-container:root .MemberListColumn input.friendSearchInput:focus {
+	border-color: #4a8bc9;
+	box-shadow: 0 0 0 3px rgba(74, 139, 201, 0.18);
+}
+
+html.friendsui-container:root .groupMemberList .groupNameLabel {
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-section);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+html.friendsui-container:root .groupMemberList .friend .avatarHolder {
+	padding: 2px;
+	border: 0;
+	border-radius: 7px;
+	box-shadow: var(--slm-dp-shadow);
+}
+
+html.friendsui-container:root .groupMemberList .friend .avatarHolder img.avatar {
+	border-radius: 5px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+html.friendsui-container:root .groupMemberList .friend .playerName {
+	font-family: var(--slm-font);
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+}
+
+html.friendsui-container:root .groupMemberList .friend .richPresenceLabel {
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small) !important;
+}
+
+html.friendsui-container:root .ChatMessageBlock .msg .Addons {
+	border-color: #c6d9ea;
+	border-radius: 8px;
+	box-shadow: 0 3px 10px rgba(22, 53, 78, 0.16);
+}
+
+/* Status bar */
+html.friendsui-container:root .slm-statusbar {
+	height: 24px;
+	padding: 0 12px;
+	font-family: var(--slm-font-small);
+	font-size: var(--slm-font-size-small);
+}
+
+/* Narrow conversations (the picture column is already dropped below 520 px). */
+@media (max-width: 420px) {
+	html.friendsui-container:root .chatEntry .chatSubmitButton[type="submit"] {
+		width: 64px;
+		min-width: 64px;
+	}
+
+	html.friendsui-container:root .slm-actionbar .slm-tbtn__label {
+		display: none;
+	}
+}

@@ -1,0 +1,4 @@
+/* Setting "Show what I'm listening to" = no. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-status: 0;
+}

@@ -1,0 +1,4 @@
+/* Setting "Album artwork" = no. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-artwork: 0;
+}

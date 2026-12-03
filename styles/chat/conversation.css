@@ -1,0 +1,275 @@
+/*
+ * Conversation window frame: contact header with action toolbar, the
+ * display-picture column and the status bar.
+ *
+ * .slm-convo-header, .slm-dp-column and .slm-statusbar are injected by
+ * scripts/modules/conversation.js. Without JavaScript the window still gets
+ * the light Messenger skin; only those extras are missing.
+ */
+html.friendsui-container .chatDialogs {
+	background: var(--slm-frame);
+}
+
+html.friendsui-container .chatWindow {
+	inset: 0 5px 5px 5px;
+	background: var(--slm-chat-bg);
+	border: 1px solid var(--slm-border-strong);
+	border-radius: 0 0 5px 5px;
+	overflow: hidden;
+	font-size: var(--slm-font-size);
+}
+
+/* ---- Layout once the JS chrome is present (1:1 conversations) ------- */
+html.friendsui-container .chatWindow:has(> .slm-convo-header) {
+	display: grid;
+	grid-template-columns: var(--slm-dp-col, 128px) minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+html.friendsui-container .chatWindow:has(> .slm-convo-header) > .chatHeader {
+	display: none;
+}
+
+html.friendsui-container .chatWindow:has(> .slm-convo-header) > div:not([class]) {
+	grid-column: 1 / -1;
+	grid-row: 4;
+}
+
+html.friendsui-container .chatWindow:has(> .slm-convo-header) > .ChatRoomGroupDialog_contents {
+	grid-column: 2;
+	grid-row: 2;
+	min-height: 0;
+	border-inline-start: 1px solid var(--slm-border-soft);
+}
+
+/* Group chats keep Steam's own layout, plus the status bar. */
+html.friendsui-container .chatWindow:not(:has(> .slm-convo-header)):has(> .slm-statusbar) {
+	padding-bottom: 22px;
+}
+
+/* ---- Contact header ------------------------------------------------- */
+.slm-convo-header {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--slm-scene);
+	border-bottom: 1px solid var(--slm-border);
+	overflow: hidden;
+}
+
+.slm-convo-header::after {
+	content: "";
+	position: absolute;
+	right: -50px;
+	top: -120px;
+	width: 240px;
+	height: 240px;
+	background:
+		var(--slm-scene-swirl) 0 0 / 100% 100%,
+		var(--slm-scene-swirl) 50px 50px / 140px 140px no-repeat;
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.slm-convo-header__who {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px 4px 12px;
+	min-height: 40px;
+}
+
+.slm-convo-header__orb {
+	width: 12px;
+	height: 12px;
+	flex: none;
+}
+
+.slm-convo-header__text {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.slm-convo-header__name {
+	font-size: var(--slm-font-size-name);
+	color: var(--slm-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.slm-convo-header__status {
+	color: var(--slm-text-soft);
+	font-size: var(--slm-font-size);
+	margin-inline-start: 4px;
+}
+
+.slm-convo-header__activity {
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-height: 16px;
+}
+
+.slm-convo-header__activity[data-playing="true"] {
+	padding-inline-start: 18px;
+	background: url("../../assets/icons/playing.svg") 0 50% / 14px 14px no-repeat;
+	color: #2d5d8e;
+}
+
+/* Action toolbar under the contact name (Invite / Send files / Voice). */
+.slm-actionbar {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: 2px;
+	padding: 2px 8px 4px 8px;
+}
+
+/* ---- Display-picture column ---------------------------------------- */
+.slm-dp-column {
+	grid-column: 1;
+	grid-row: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 8px 10px 8px;
+	background: linear-gradient(180deg, var(--slm-surface-pane) 0%, var(--slm-surface) 60%);
+	min-height: 0;
+	overflow: hidden;
+}
+
+.slm-dp {
+	--slm-c: var(--slm-online);
+	--slm-l: var(--slm-online-light);
+	--slm-d: var(--slm-online-dark);
+	position: relative;
+	width: var(--slm-dp-convo);
+	height: var(--slm-dp-convo);
+	padding: 4px;
+	flex: none;
+	border-radius: 7px;
+	background: linear-gradient(180deg, var(--slm-l) 0%, var(--slm-c) 48%, var(--slm-d) 100%);
+	border: 1px solid var(--slm-d);
+	box-shadow: 0 2px 5px rgba(0, 40, 90, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.slm-dp::after {
+	content: "";
+	position: absolute;
+	inset: 1px 1px 52% 1px;
+	border-radius: 6px 6px 40% 40% / 6px 6px 16px 16px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.08) 100%);
+	pointer-events: none;
+}
+
+.slm-dp img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 4px;
+	border: 1px solid rgba(0, 0, 0, 0.35);
+	box-sizing: border-box;
+	background: #ffffff;
+}
+
+.slm-dp--self {
+	width: calc(var(--slm-dp-convo) * 0.75);
+	height: calc(var(--slm-dp-convo) * 0.75);
+}
+
+.slm-dp[data-presence="ingame"] { --slm-c: var(--slm-ingame); --slm-l: var(--slm-ingame-light); --slm-d: var(--slm-ingame-dark); }
+.slm-dp[data-presence="away"] { --slm-c: var(--slm-away); --slm-l: var(--slm-away-light); --slm-d: var(--slm-away-dark); }
+.slm-dp[data-presence="busy"] { --slm-c: var(--slm-busy); --slm-l: var(--slm-busy-light); --slm-d: var(--slm-busy-dark); }
+.slm-dp[data-presence="offline"] { --slm-c: var(--slm-offline); --slm-l: var(--slm-offline-light); --slm-d: var(--slm-offline-dark); }
+
+/* Narrow conversation windows drop the column, like resizing Messenger. */
+@media (max-width: 520px) {
+	html.friendsui-container .chatWindow:has(> .slm-convo-header) {
+		grid-template-columns: 0 minmax(0, 1fr);
+	}
+
+	.slm-dp-column {
+		display: none;
+	}
+}
+
+/* ---- Presence orb (shared) ----------------------------------------- */
+.slm-orb {
+	--slm-c: var(--slm-online);
+	--slm-l: var(--slm-online-light);
+	--slm-d: var(--slm-online-dark);
+	display: inline-block;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--slm-l) 22%, var(--slm-c) 60%, var(--slm-d) 100%);
+	box-shadow: 0 0 0 1px var(--slm-d), 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.slm-orb[data-presence="ingame"] { --slm-c: var(--slm-ingame); --slm-l: var(--slm-ingame-light); --slm-d: var(--slm-ingame-dark); }
+.slm-orb[data-presence="away"] { --slm-c: var(--slm-away); --slm-l: var(--slm-away-light); --slm-d: var(--slm-away-dark); }
+.slm-orb[data-presence="busy"] { --slm-c: var(--slm-busy); --slm-l: var(--slm-busy-light); --slm-d: var(--slm-busy-dark); }
+.slm-orb[data-presence="offline"] { --slm-c: var(--slm-offline); --slm-l: var(--slm-offline-light); --slm-d: var(--slm-offline-dark); }
+
+/* ---- Status bar ---------------------------------------------------- */
+.slm-statusbar {
+	grid-column: 1 / -1;
+	grid-row: 3;
+	height: 22px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 10px;
+	background: var(--slm-statusbar-bg);
+	border-top: 1px solid var(--slm-border-soft);
+	color: var(--slm-statusbar-text);
+	font-size: var(--slm-font-size-small);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+html.friendsui-container .chatWindow:not(:has(> .slm-convo-header)) > .slm-statusbar {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+}
+
+.slm-statusbar[data-kind="typing"] {
+	color: #1b3f6b;
+}
+
+.slm-statusbar[data-kind="typing"]::before {
+	content: "";
+	width: 14px;
+	height: 12px;
+	background: url("../../assets/icons/typing.svg") center / 14px 12px no-repeat;
+}
+
+/* Steam's own floating "is typing" line moves into our status bar. */
+html.friendsui-container .chatWindow:has(> .slm-statusbar) .FriendChatTypingNotification {
+	display: none;
+}
+
+/* Steam's floating invite button is replaced by the header toolbar. */
+html.friendsui-container .chatWindow:has(> .slm-convo-header) .inviteAnotherFriendButton {
+	display: none;
+}
+
+/* Fallback (no JS): the typing line as a light strip. */
+html.friendsui-container .FriendChatTypingNotification {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 40%);
+	color: var(--slm-statusbar-text);
+	font-size: var(--slm-font-size-small);
+	font-weight: normal;
+}

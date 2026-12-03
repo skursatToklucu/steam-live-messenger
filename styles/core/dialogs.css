@@ -1,0 +1,189 @@
+/*
+ * Steam's modal dialogs opened from the friends UI ("Invite friends" from a
+ * conversation, and the other friends dialogs built the same way). Steam
+ * opens them as their own window; its <body> (not <html>) carries
+ * `friendsui-container` plus `ModalDialogBody`, so every rule here starts
+ * from that body. Only presentation changes: fields, list and buttons are
+ * Steam's own and behave exactly as before.
+ */
+body.friendsui-container.ModalDialogBody {
+	background: var(--slm-surface);
+	color: var(--slm-text);
+}
+
+body.friendsui-container.ModalDialogBody :is(div, span, button, input, textarea, label, a) {
+	font-family: var(--slm-font);
+}
+
+/* Title strip: Steam's coloured accent goes; the close button stays. */
+body.friendsui-container.ModalDialogBody .TitleBar > div:first-child {
+	background: none;
+}
+
+body.friendsui-container.ModalDialogBody .TitleBar .closeButton {
+	color: var(--slm-icon);
+}
+
+body.friendsui-container.ModalDialogBody .TitleBar .closeButton:hover {
+	background: #c75050;
+	color: #ffffff;
+}
+
+body.friendsui-container.ModalDialogBody .TitleBar .closeButton .SVGIcon_Button,
+body.friendsui-container.ModalDialogBody .TitleBar .closeButton .SVGIcon_Button * {
+	color: inherit;
+	stroke: currentColor;
+}
+
+/* Dialog surface. */
+body.friendsui-container.ModalDialogBody .ModalPosition > div {
+	box-shadow: none;
+}
+
+body.friendsui-container.ModalDialogBody .ModalPosition > div > div:not(.DialogContent) {
+	background: var(--slm-border-soft);
+}
+
+body.friendsui-container.ModalDialogBody .DialogContent {
+	background: var(--slm-dialog-bg);
+	color: var(--slm-text);
+}
+
+body.friendsui-container.ModalDialogBody .DialogHeader {
+	color: var(--slm-dialog-title);
+	font-size: var(--slm-dialog-title-size);
+	font-weight: var(--slm-dialog-title-weight);
+	letter-spacing: normal;
+	text-transform: none;
+	text-shadow: none;
+}
+
+body.friendsui-container.ModalDialogBody :is(.DialogBodyText, .DialogBodyText span) {
+	color: var(--slm-text-soft);
+	font-size: var(--slm-font-size);
+}
+
+body.friendsui-container.ModalDialogBody .DialogHighlight {
+	color: var(--slm-text-link) !important;
+	font-weight: 600;
+}
+
+body.friendsui-container.ModalDialogBody .DialogLabel {
+	color: var(--slm-text-group);
+	font-size: var(--slm-font-size);
+	font-weight: 600;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+/* Text fields (Steam wraps the friend search in a dark box). */
+body.friendsui-container.ModalDialogBody .FriendPicker label > div:not(.DialogLabel),
+body.friendsui-container.ModalDialogBody :is(.DialogInput, .DialogTextInputBase) {
+	background: #ffffff;
+	border: 1px solid var(--slm-input-border);
+	border-radius: var(--slm-button-radius);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+	color: var(--slm-text);
+}
+
+body.friendsui-container.ModalDialogBody .FriendPicker label > div:not(.DialogLabel):focus-within,
+body.friendsui-container.ModalDialogBody :is(.DialogInput, .DialogTextInputBase):focus {
+	border-color: #3d7bad;
+}
+
+body.friendsui-container.ModalDialogBody input:not([type="checkbox"], [type="radio"]) {
+	color: var(--slm-text);
+	caret-color: var(--slm-text);
+	font-size: var(--slm-font-size);
+	font-style: normal;
+}
+
+body.friendsui-container.ModalDialogBody input::placeholder {
+	color: var(--slm-text-faint);
+	font-style: normal;
+}
+
+body.friendsui-container.ModalDialogBody .insetShadow {
+	display: none;
+}
+
+/* Friend list inside dialogs. */
+body.friendsui-container.ModalDialogBody .friend {
+	--slm-c: var(--slm-online);
+	border-radius: var(--slm-row-radius);
+	box-shadow: none;
+	color: var(--slm-text);
+}
+
+body.friendsui-container.ModalDialogBody .friend:hover {
+	background: var(--slm-hover-bg);
+}
+
+body.friendsui-container.ModalDialogBody .friend:is(.selected, .Selected, .gpfocus) {
+	background: var(--slm-select-bg);
+}
+
+body.friendsui-container.ModalDialogBody .friend.ingame { --slm-c: var(--slm-ingame); }
+body.friendsui-container.ModalDialogBody .friend.awayOrSnooze { --slm-c: var(--slm-away); }
+body.friendsui-container.ModalDialogBody .friend.offline { --slm-c: var(--slm-offline); }
+
+body.friendsui-container.ModalDialogBody .friend .avatarHolder img.avatar {
+	border: 2px solid var(--slm-c);
+	border-radius: var(--slm-dp-radius);
+	box-shadow: none;
+	box-sizing: border-box;
+}
+
+body.friendsui-container.ModalDialogBody .friend .avatarHolder :is(.avatarStatus, .avatarFrame) {
+	display: none;
+}
+
+body.friendsui-container.ModalDialogBody .friend .labelHolder {
+	opacity: 1;
+}
+
+body.friendsui-container.ModalDialogBody .friend .playerName {
+	color: var(--slm-text) !important;
+	font-size: var(--slm-font-size);
+}
+
+body.friendsui-container.ModalDialogBody .friend.offline .playerName {
+	color: var(--slm-text-muted) !important;
+}
+
+body.friendsui-container.ModalDialogBody .friend .richPresenceLabel {
+	color: var(--slm-text-muted) !important;
+	font-size: var(--slm-font-size-small);
+}
+
+/* Buttons: Windows 7 push buttons. */
+body.friendsui-container.ModalDialogBody .DialogButton {
+	background: var(--slm-button-bg);
+	border: 1px solid var(--slm-button-border);
+	border-radius: var(--slm-button-radius);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+	color: var(--slm-text);
+	font-size: var(--slm-font-size);
+	text-shadow: none;
+}
+
+body.friendsui-container.ModalDialogBody .DialogButton.Primary {
+	border-color: var(--slm-button-border-hover);
+}
+
+body.friendsui-container.ModalDialogBody .DialogButton:not(.Disabled, :disabled):hover {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+	color: var(--slm-text);
+}
+
+body.friendsui-container.ModalDialogBody .DialogButton:not(.Disabled, :disabled):active {
+	background: var(--slm-button-bg-active);
+}
+
+body.friendsui-container.ModalDialogBody .DialogButton:is(.Disabled, :disabled) {
+	background: #f4f4f4;
+	border-color: #adb2b5;
+	box-shadow: none;
+	color: #8d8d8d;
+}

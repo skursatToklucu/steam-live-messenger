@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><!-- Original artwork (CC0): nudge, a window giving a little shake. -->
+<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ebfc"/><stop offset="1" stop-color="#8dbbe5"/></linearGradient></defs>
+<g transform="rotate(-9 8 8)">
+<rect x="4.2" y="3.4" width="7.6" height="9.2" rx="1.5" fill="#ffffff" stroke="#3d6a99"/>
+<path d="M4.2 4.9a1.5 1.5 0 0 1 1.5-1.5h4.6a1.5 1.5 0 0 1 1.5 1.5v1.2H4.2z" fill="url(#t)" stroke="#3d6a99" stroke-linejoin="round"/>
+<path d="M6 8.3h4M6 10.2h2.6" stroke="#9bb7d1" stroke-linecap="round"/>
+</g>
+<path d="M2.4 5.4 1.2 8l1.2 2.6M13.6 5.4 14.8 8l-1.2 2.6" fill="none" stroke="#3d6a99" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

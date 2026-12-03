@@ -1,0 +1,150 @@
+/*
+ * Search row under the header: a white "Search contacts..." field and the
+ * add-contact button, on a light toolbar strip.
+ */
+html.friendsui-container .socialTabSearchContainer {
+	margin: 0 5px;
+	height: 30px;
+	min-height: 30px;
+	background: var(--slm-toolbar-bg);
+	border: 1px solid var(--slm-border-strong);
+	border-top-color: var(--slm-border);
+	border-bottom-color: var(--slm-border-soft);
+	z-index: 2;
+}
+
+html.friendsui-container .socialTabContainer,
+html.friendsui-container .socialTabSearchContainer .friendTab {
+	height: 100%;
+	width: 100%;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	align-items: center;
+}
+
+html.friendsui-container .socialTabSearchContainer .friendTab .tabLabel {
+	display: none;
+}
+
+html.friendsui-container .friendsTabButtonsContainer {
+	width: 100%;
+	height: 100%;
+	align-items: center;
+	padding: 0 4px 0 5px;
+	gap: 4px;
+}
+
+/* The search field. Steam swaps a real <input> in on click. */
+html.friendsui-container .TabSearchButton {
+	position: relative;
+	flex: 1 1 auto;
+	height: 21px;
+	margin: 0;
+	background: var(--slm-input-bg);
+	border: 1px solid #abadb3;
+	border-top-color: #8e8f8f;
+	border-radius: 2px;
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.07);
+	cursor: text;
+}
+
+html.friendsui-container .TabSearchButton:hover {
+	border-color: #5794bf;
+	border-top-color: #3d7bad;
+}
+
+html.friendsui-container .TabSearchButton:not(:has(input))::before {
+	content: var(--slm-str-search);
+	position: absolute;
+	inset-inline-start: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--slm-text-faint);
+	font-style: italic;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+html.friendsui-container .TabSearchButton input {
+	height: 19px;
+	background: transparent;
+	border: 0;
+	color: var(--slm-text);
+	font-size: var(--slm-font-size);
+	padding: 0 6px;
+	box-shadow: none;
+}
+
+html.friendsui-container .TabSearchButton .searchIconButton {
+	width: 20px;
+	height: 19px;
+	background: none;
+}
+
+html.friendsui-container .TabSearchButton .searchIconButton .SVGIcon_Button {
+	width: 13px;
+	height: 13px;
+	color: #3d6a99;
+}
+
+html.friendsui-container .TabSearchButton .searchIconButton .SVGIcon_Button * {
+	fill: #3d6a99;
+}
+
+/* Add-a-contact button. */
+html.friendsui-container .friendListButton.addFriendButton {
+	width: 26px;
+	height: 22px;
+	border: 1px solid transparent;
+	border-radius: var(--slm-button-radius);
+	background: url("../../assets/icons/add-contact.svg") center / 18px 18px no-repeat;
+}
+
+html.friendsui-container .friendListButton.addFriendButton > svg {
+	visibility: hidden;
+}
+
+html.friendsui-container .friendListButton.addFriendButton:hover {
+	background-color: transparent;
+	background-image: url("../../assets/icons/add-contact.svg"), var(--slm-button-bg-hover);
+	background-size: 18px 18px, auto;
+	background-position: center, 0 0;
+	border-color: var(--slm-button-border-hover);
+}
+
+/* Search results panel (Steam renders it in the list area). */
+html.friendsui-container .friendlist .searchResults,
+html.friendsui-container .friendlist .SearchResults {
+	background: var(--slm-surface);
+}
+
+/* Steam's live search input (shown after clicking the field). */
+html.friendsui-container .TabSearchButton :is(.tabSearchTransitionGroup, .tabSearchTransitionGroup > *, div:has(> .friendSearchInput)) {
+	background: transparent;
+	box-shadow: none;
+	border: 0;
+}
+
+html.friendsui-container .TabSearchButton input.friendSearchInput {
+	height: 19px;
+	width: 100%;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	color: var(--slm-text);
+	font: var(--slm-font-size) var(--slm-font);
+	padding: 0 6px;
+	caret-color: #000000;
+}
+
+html.friendsui-container .TabSearchButton input.friendSearchInput::placeholder {
+	color: var(--slm-text-faint);
+	font-style: italic;
+}
+
+html.friendsui-container .TabSearchButton .SVGIcon_X_Line,
+html.friendsui-container .TabSearchButton .SVGIcon_X_Line * {
+	color: #5a6b7c;
+	stroke: #5a6b7c;
+}

@@ -1,0 +1,334 @@
+/*
+ * Music player + "♫ What I'm listening to" line.
+ * Elements are created by scripts/modules/music.js only when the optional
+ * media bridge plugin is running. Everything reads design tokens, so the
+ * component follows whichever style is active.
+ */
+
+.slm-music[hidden],
+.slm-listening[hidden],
+.slm-music__progress[hidden] {
+	display: none !important;
+}
+
+/* Strip that continues the header panel; the card sits inside it. */
+.slm-music {
+	margin: 0 5px;
+	padding: 0 7px 7px 7px;
+	background: var(--slm-music-strip, linear-gradient(180deg, #f3faff 0%, #eaf4fc 100%));
+	border-inline: 1px solid var(--slm-border-strong);
+	color: var(--slm-text);
+	font: var(--slm-font-size) / 1.3 var(--slm-font);
+}
+
+.slm-music__card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 6px 22px 6px 6px;
+	background: var(--slm-music-bg);
+	border: 1px solid var(--slm-music-border);
+	border-radius: 3px;
+	box-shadow:
+		inset 0 1px 0 #ffffff,
+		0 1px 2px rgba(22, 53, 78, 0.1);
+	transition: border-color 0.2s;
+}
+
+.slm-music[data-flash="unsupported"] .slm-music__card {
+	border-color: #e0a030;
+}
+
+/* ---- Album art ------------------------------------------------------ */
+.slm-music__art {
+	position: relative;
+	flex: none;
+	width: var(--slm-music-art);
+	height: var(--slm-music-art);
+	border: 1px solid rgba(22, 53, 78, 0.28);
+	border-radius: 2px;
+	background: url("../../assets/icons/music-note.svg") center / cover no-repeat;
+	box-shadow: 0 1px 2px rgba(22, 53, 78, 0.18);
+	overflow: hidden;
+}
+
+/* Glass highlight like a 2009 album thumbnail. */
+.slm-music__art::after {
+	content: "";
+	position: absolute;
+	inset: 0 0 55% 0;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+	pointer-events: none;
+}
+
+.slm-music__art img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.slm-music__art[data-empty="true"] img {
+	visibility: hidden;
+}
+
+.slm-music[data-artwork="false"] .slm-music__art {
+	display: none;
+}
+
+/* ---- Text ------------------------------------------------------------- */
+.slm-music__meta {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.slm-music__title,
+.slm-music__sub {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.slm-music__title {
+	color: var(--slm-text);
+	font-weight: 600;
+}
+
+.slm-music__sub {
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size-small);
+}
+
+.slm-music[data-status="idle"] .slm-music__title {
+	font-weight: normal;
+	color: var(--slm-text-soft);
+}
+
+/* ---- Transport -------------------------------------------------------- */
+.slm-music__bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 3px;
+	min-width: 0;
+}
+
+.slm-music__controls {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.slm-music[data-controls="false"] .slm-music__controls {
+	display: none;
+}
+
+.slm-music__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 20px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	background: none;
+	color: var(--slm-music-icon);
+	cursor: default;
+}
+
+.slm-music__btn:hover:not(:disabled) {
+	background: var(--slm-button-bg-hover);
+	border-color: var(--slm-button-border-hover);
+}
+
+.slm-music__btn:active:not(:disabled) {
+	background: var(--slm-button-bg-active);
+}
+
+.slm-music__btn:disabled {
+	opacity: 0.35;
+}
+
+.slm-music__glyph {
+	width: 11px;
+	height: 11px;
+	fill: currentColor;
+	stroke: none;
+}
+
+/* Play/pause: a small glossy Aero orb. */
+.slm-music__btn.slm-music__toggle {
+	width: 26px;
+	height: 26px;
+	margin: 0 2px;
+	border: 1px solid #5d84a8;
+	border-radius: 50%;
+	background:
+		radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0) 56%),
+		linear-gradient(180deg, #f2f8fd 0%, #cfe2f3 50%, #a9c9e6 51%, #c7def2 100%);
+	box-shadow: 0 1px 2px rgba(22, 53, 78, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+	color: #16354e;
+}
+
+.slm-music__btn.slm-music__toggle:hover:not(:disabled) {
+	border-color: #2c6ea6;
+	background:
+		radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0) 56%),
+		linear-gradient(180deg, #eaf6fd 0%, #bfe0f7 50%, #84c1ea 51%, #aad6f3 100%);
+}
+
+.slm-music__toggle .slm-music__glyph {
+	width: 12px;
+	height: 12px;
+}
+
+.slm-music__time {
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size-small);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.slm-music__source {
+	margin-inline-start: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	min-width: 0;
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size-small);
+	white-space: nowrap;
+}
+
+.slm-music__app {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.slm-music__note {
+	color: var(--slm-music-icon);
+	font-size: 13px;
+	line-height: 1;
+}
+
+/* The only place the Spotify accent appears. */
+.slm-music[data-kind="spotify"] .slm-music__note,
+.slm-listening[data-kind="spotify"] .slm-listening__note {
+	color: var(--slm-spotify);
+}
+
+/* ---- Progress ----------------------------------------------------------- */
+.slm-music__progress {
+	position: relative;
+	height: 3px;
+	margin-top: 4px;
+	background: #dde8f2;
+	border-radius: 2px;
+	box-shadow: inset 0 1px 1px rgba(22, 53, 78, 0.12);
+	overflow: hidden;
+}
+
+.slm-music[data-progress="false"] .slm-music__progress {
+	display: none;
+}
+
+.slm-music__progress[data-seekable="true"] {
+	cursor: pointer;
+}
+
+.slm-music__progress[data-seekable="true"]:hover,
+.slm-music__progress[data-seekable="true"]:focus-visible {
+	height: 5px;
+	margin-top: 3px;
+}
+
+.slm-music__fill {
+	position: absolute;
+	inset: 0;
+	transform-origin: left center;
+	transform: scaleX(0);
+	background: linear-gradient(180deg, #7fb8e6 0%, var(--slm-music-accent) 100%);
+	will-change: transform;
+}
+
+/* ---- Collapse ----------------------------------------------------------- */
+.slm-music__btn.slm-music__collapse {
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	width: 16px;
+	height: 14px;
+}
+
+.slm-music__collapse .slm-music__glyph {
+	width: 10px;
+	height: 10px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+}
+
+.slm-music[data-collapsed="true"] .slm-music__card {
+	padding-block: 3px;
+}
+
+.slm-music[data-collapsed="true"] :is(.slm-music__art, .slm-music__bar, .slm-music__progress) {
+	display: none;
+}
+
+.slm-music[data-collapsed="true"] .slm-music__meta {
+	flex-direction: row;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.slm-music[data-collapsed="true"] .slm-music__title::before {
+	content: "\266B  ";
+	color: var(--slm-music-icon);
+}
+
+/* ---- "♫ What I'm listening to" under your name --------------------------- */
+html.friendsui-container .currentUserContainer .labelHolder .slm-listening {
+	order: 4;
+	display: flex;
+	align-items: baseline;
+	gap: 5px;
+	min-width: 0;
+	max-width: 100%;
+	color: var(--slm-text-muted);
+	font-size: var(--slm-font-size);
+	line-height: 16px;
+	text-shadow: none;
+}
+
+.slm-listening__note {
+	flex: none;
+	color: var(--slm-music-icon);
+}
+
+.slm-listening__text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.slm-listening[data-status="paused"] {
+	opacity: 0.7;
+}
+
+/* Very narrow Friends windows: keep the ♫ glyph, drop the app name. */
+@media (max-width: 320px) {
+	.slm-music__app {
+		display: none;
+	}
+
+	.slm-music__time {
+		display: none;
+	}
+}

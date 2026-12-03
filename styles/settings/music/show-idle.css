@@ -1,0 +1,4 @@
+/* Setting "Hide the player when nothing plays" = no. Read by scripts/core/runtime.js settings(). */
+:root {
+	--slm-music-hide-idle: 0;
+}
