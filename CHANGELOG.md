@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **New nudge sound**, synthesized by `tools/build-sounds.py` like the
+  other sounds (a short desk-toy rattle over a soft falling tone). The
+  previous one was generated with ElevenLabs; its terms keep the output
+  subject to ElevenLabs' own terms, so it could not be verified as freely
+  redistributable under the project's licence. Every bundled sound is now
+  original and CC0.
 ## [1.0.0] - 2026-12-03
 
 First public release. Everything below the 1.0.0 line was developed and

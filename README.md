@@ -183,4 +183,4 @@ Steam Live Messenger is an unofficial fan project. It is not affiliated with, en
 
 ## License
 
-[MIT](LICENSE) for the code. Project artwork and synthesized sounds are CC0; the nudge sound's terms are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) for the code. Project artwork and sounds (all synthesized by `tools/build-sounds.py`) are CC0; details in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
