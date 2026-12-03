@@ -9,7 +9,7 @@
 # served straight from the repository. Left out of GitHub's source archives,
 # which is what Millennium downloads when it installs the theme from
 # steambrew.app, so installs and updates stay small.
-screenshots/** export-ignore
-media/** export-ignore
-assets/brand/social-preview.png export-ignore
-assets/store/** export-ignore
+/screenshots export-ignore
+/media export-ignore
+/assets/brand/social-preview.png export-ignore
+/assets/store export-ignore
