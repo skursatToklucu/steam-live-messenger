@@ -1,7 +1,7 @@
 {
 	"name": "Steam Live Messenger",
 	"author": "skursatToklucu and contributors",
-	"description": "It's 2009 again. But you're on Steam. Brings the nostalgia of MSN Messenger back to Steam: your Friends list and chats as a classic desktop messenger, three styles (Messenger 2026 Evolution, Messenger 2009, Messenger 7.5), real display pictures with presence frames, \"says:\" conversations, nudges, retro emoticons, sounds, and (with the optional Media Bridge plugin, Windows) a built-in player for Spotify and other media apps. Unofficial fan project; not affiliated with Valve, Microsoft or Spotify.",
+	"description": "Bring the golden age of instant messaging back to Steam. Rediscover the classic MSN Messenger experience with three nostalgic styles, real Steam avatars, retro conversations, presence indicators and an optional Spotify integration. Unofficial fan project; not affiliated with Valve, Microsoft or Spotify.",
 	"version": "1.0.0",
 	"tags": [
 		"Friends",
@@ -15,8 +15,8 @@
 		"owner": "skursatToklucu",
 		"repo_name": "steam-live-messenger"
 	},
-	"header_image": "https://raw.githubusercontent.com/skursatToklucu/steam-live-messenger/main/assets/brand/social-preview.png",
-	"splash_image": "https://raw.githubusercontent.com/skursatToklucu/steam-live-messenger/main/screenshots/evolution-friends.png",
+	"header_image": "https://raw.githubusercontent.com/skursatToklucu/steam-live-messenger/main/assets/store/header.png",
+	"splash_image": "https://raw.githubusercontent.com/skursatToklucu/steam-live-messenger/main/assets/store/splash.png",
 	"Patches": [
 		{
 			"MatchRegexString": ".friendsui-container",
