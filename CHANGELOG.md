@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-03
+
+Prepared for the Millennium theme store (steambrew.app).
 
 ### Changed
 - **New nudge sound**, synthesized by `tools/build-sounds.py` like the
@@ -13,6 +15,17 @@ All notable changes to this project are documented here. The format follows
   subject to ElevenLabs' own terms, so it could not be verified as freely
   redistributable under the project's licence. Every bundled sound is now
   original and CC0.
+- Store listing: header and splash images (`assets/store/`) and listing
+  description in `skin.json`.
+- README: the music player is clearly optional (the theme is complete
+  without the Media Bridge plugin, which stays on GitHub); a "How it's made"
+  section discloses that the project is AI-assisted; links are absolute so
+  they work on steambrew.app.
+- Screenshots and other listing-only images are left out of GitHub's source
+  archives (`export-ignore`), which is what Millennium downloads, so store
+  installs and updates are smaller.
+- GitHub Actions moved to v7 (Node.js 24).
+
 ## [1.0.0] - 2026-12-03
 
 First public release. Everything below the 1.0.0 line was developed and
@@ -218,4 +231,5 @@ First public preview.
 - See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and the test report in
   [docs/TESTING.md](docs/TESTING.md).
 
+[1.0.1]: https://github.com/skursatToklucu/steam-live-messenger/releases/tag/v1.0.1
 [1.0.0]: https://github.com/skursatToklucu/steam-live-messenger/releases/tag/v1.0.0

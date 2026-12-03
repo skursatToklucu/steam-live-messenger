@@ -24,7 +24,7 @@ namespace SteamLiveMessenger.MediaHelper
 {
     internal static class Program
     {
-        const string Version = "1.0.0";
+        const string Version = "1.0.1";
 
         [MTAThread]
         static int Main(string[] args)

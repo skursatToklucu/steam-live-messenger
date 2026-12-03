@@ -33,7 +33,7 @@ and `millennium\plugins`.
 ## 3. Install the theme
 
 ### Release archive (users)
-1. Download `steam-live-messenger-v1.0.0.zip` (and check it against the
+1. Download `steam-live-messenger-v1.0.1.zip` (and check it against the
    `.sha256` file next to it). Without the music plugin: the
    `…-theme-only.zip` next to it.
 2. Extract it into `<Steam>\millennium\` so that

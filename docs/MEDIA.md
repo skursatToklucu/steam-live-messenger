@@ -83,7 +83,7 @@ second only while something is playing and the window is visible.
 Messages (all UTF-8 JSON):
 
 ```text
-helper → client  {"type":"hello","version":"1.0.0"}
+helper → client  {"type":"hello","version":"1.0.1"}
 helper → client  {"type":"state","seq":12,"current":"<AUMID>","sessions":[{
                     "id":"SpotifyAB.SpotifyMusic_…!Spotify","app":"Spotify","kind":"spotify",
                     "title":"…","artist":"…","album":"…","albumArtist":"…","status":"playing",

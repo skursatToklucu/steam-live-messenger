@@ -102,9 +102,9 @@ How it works and the security boundary: [docs/MEDIA.md](https://github.com/skurs
 ## Install
 
 1. **Install Millennium** with its official installer: <https://docs.steambrew.app/users/getting-started/installation>. Start Steam once.
-2. **Download** `steam-live-messenger-v1.0.0.zip` from the [latest release](https://github.com/skursatToklucu/steam-live-messenger/releases/latest) (check it against the `.sha256` file if you like).
+2. **Download** `steam-live-messenger-v1.0.1.zip` from the [latest release](https://github.com/skursatToklucu/steam-live-messenger/releases/latest) (check it against the `.sha256` file if you like).
 3. **Extract** it into your Steam folder's `millennium` folder, usually `C:\Program Files (x86)\Steam\millennium\`. You get `themes\steam-live-messenger` and `plugins\steam-live-messenger-media`.
-   No music player wanted? Use `steam-live-messenger-v1.0.0-theme-only.zip` instead.
+   No music player wanted? Use `steam-live-messenger-v1.0.1-theme-only.zip` instead.
 4. In Steam: **Steam ▸ Millennium ▸ Themes** → select **Steam Live Messenger** and let Millennium reload Steam.
 5. For music: **Steam ▸ Millennium ▸ Plugins** → enable **Steam Live Messenger: Media Bridge**.
 6. Pick your style with the **paint palette** in the Friends list header.

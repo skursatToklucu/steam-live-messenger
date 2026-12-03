@@ -8,7 +8,7 @@
 import { SEL } from './core/compat.js';
 import { disposeAll, onDispose, waitFor } from './core/runtime.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 async function safe(name, fn) {
 	try {

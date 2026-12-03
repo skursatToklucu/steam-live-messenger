@@ -2,7 +2,7 @@
 	"name": "steam-live-messenger-media",
 	"common_name": "Steam Live Messenger: Media Bridge",
 	"description": "Optional companion for the Steam Live Messenger theme. Shows what you're listening to (Spotify, Media Player, browsers and other apps that use Windows media controls) and lets you control playback from the Friends list. Local only: no accounts, no API keys, no internet.",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"author": "Steam Live Messenger contributors",
 	"backendType": "lua",
 	"useBackend": true,
