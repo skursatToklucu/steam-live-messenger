@@ -1,7 +1,23 @@
 # Test report
 
-Newest first: v0.4.1-alpha (in-game tab and card), v0.4.0-alpha (style button, status menu, nudge), v0.3.1-alpha (profile card, contact menu, dialogs), v0.3.0-alpha (Evolution refinement), v0.2.1-alpha (endpoint fix), v0.2.0-alpha (music integration), v0.1.0-alpha (theme).
+Newest first: v1.0.1 (store readiness), v0.4.1-alpha (in-game tab and card), v0.4.0-alpha (style button, status menu, nudge), v0.3.1-alpha (profile card, contact menu, dialogs), v0.3.0-alpha (Evolution refinement), v0.2.1-alpha (endpoint fix), v0.2.0-alpha (music integration), v0.1.0-alpha (theme).
 
+## v1.0.1 — store readiness
+
+Date: 2026-12-03 · Windows 11, Steam build 1794536281, Millennium 3.6.3, English UI for the captures. A steambrew.app install can only be run once the theme is listed, so it was reproduced step by step from Millennium's own installer (`install_theme` / `update_theme` in `src/bindings/theme_mgr.cc`): GitHub's archive of a commit, its single top-level folder moved to `millennium\themes\steam-live-messenger` (install) or copied over it (update), then `metadata.json` {owner, repo, commit}.
+
+| # | Scenario | Result |
+| --- | --- | --- |
+| R1 | Store install of `main` **without** the Media Bridge plugin: theme 1.0.1 loads; no player, no "♫" line, no empty or disabled controls; style button works; no console errors | Pass |
+| R2 | GitHub's real archive of `main` (what Millennium downloads): 156 files, 445 KB; no screenshots, media or store images (`export-ignore`) | Pass |
+| R3 | New synthesized nudge (and the other three sounds) decode and play in Steam's audio element (620 / 1000 / 420 / 800 ms) | Pass |
+| R4 | Rollback: install the 1.0.0 archive over it, restart Steam → 1.0.0 runs; the chosen style (Messenger 2009) is kept | Pass |
+| R5 | Update: copy the 1.0.1 archive over 1.0.0, restart Steam → 1.0.1 runs; style kept | Pass |
+| R6 | Uninstall the Millennium way (theme folder deleted): Steam falls back to the default theme; every other section of Millennium's `config.json` unchanged; the theme's settings are kept for a reinstall | Pass |
+| R7 | Clean install after the uninstall, then activate: works, settings restored | Pass |
+| R8 | ThemeDatabase checks (`check-skin.sh`) replayed against the public repo: `skin.json` at the root, `github` matches, `header_image` / `splash_image` return HTTP 206 `image/png` | Pass |
+| R9 | Release workflow: v1.0.1 zips built from the tag, checksums match, the CI-built helper starts from the installed plugin folder | Pass |
+| R10 | `npm run validate`, 20 unit tests; sounds and emoticons reproducible on Linux CI | Pass |
 ## v0.4.1-alpha — in-game tab and card
 
 Date: 2026-12-03 · a friend was in a game (first time during testing), so the in-game states could be checked live.
