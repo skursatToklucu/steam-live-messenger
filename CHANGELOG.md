@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Release zips leave out the store and social-preview images (only shown
+  on GitHub and steambrew.app); 1.0.1's zips included them by mistake
+  (about 1.2 MB of images the theme never loads).
+
 ## [1.0.1] - 2026-12-03
 
 Prepared for the Millennium theme store (steambrew.app).

@@ -41,6 +41,9 @@ INCLUDE = [
     "THIRD_PARTY_NOTICES.md",
     "CHANGELOG.md",
 ]
+# Images only shown on GitHub / steambrew.app (served from the repository);
+# the theme never loads them. Same list as export-ignore in .gitattributes.
+EXCLUDE = ("assets/store/", "assets/brand/social-preview.png")
 FIXED_TIME = (2026, 12, 2, 0, 0, 0)  # reproducible archives
 
 
@@ -50,7 +53,10 @@ def files():
         if p.is_file():
             yield p
         elif p.is_dir():
-            yield from sorted(x for x in p.rglob("*") if x.is_file())
+            yield from sorted(
+                x for x in p.rglob("*")
+                if x.is_file() and not x.relative_to(ROOT).as_posix().startswith(EXCLUDE)
+            )
         else:
             raise SystemExit(f"missing {entry}")
 
