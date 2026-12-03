@@ -6,11 +6,11 @@
 
 **It's 2009 again. But you're on Steam.**
 
-Bring the nostalgia of MSN Messenger back to Steam, with retro themes, modern design and native Spotify integration.
+Bring the golden age of instant messaging back to Steam: three nostalgic Messenger styles, real Steam avatars, retro conversations, presence indicators and an optional Spotify integration.
 
 [![Latest release](https://img.shields.io/github/v/release/skursatToklucu/steam-live-messenger?label=release&color=2f8fe0)](https://github.com/skursatToklucu/steam-live-messenger/releases/latest)
 [![Validate](https://github.com/skursatToklucu/steam-live-messenger/actions/workflows/validate.yml/badge.svg)](https://github.com/skursatToklucu/steam-live-messenger/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2a9150)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2a9150)](https://github.com/skursatToklucu/steam-live-messenger/blob/main/LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-1c5fb5)
 ![Millennium 3.x](https://img.shields.io/badge/Millennium-3.x-6cc0f5)
 
@@ -62,7 +62,7 @@ With the optional **Media Bridge** plugin (Windows), a compact player lives unde
 - Buttons an app doesn't support are disabled; several players at once, automatic or preferred source.
 - Your "♫" line is visible **only to you** — nothing is shared with friends.
 
-How it works and the security boundary: [docs/MEDIA.md](docs/MEDIA.md).
+How it works and the security boundary: [docs/MEDIA.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/MEDIA.md).
 
 ## Features
 
@@ -111,8 +111,11 @@ How it works and the security boundary: [docs/MEDIA.md](docs/MEDIA.md).
 
 Tip: if you keep the sound pack on, turn off Steam's own chat sounds (Steam ▸ Settings ▸ Friends & Chat) so you don't hear both.
 
-From a clone, `powershell -ExecutionPolicy Bypass -File tools\install.ps1` does step 3 for you (and builds the music helper with the compiler that ships with Windows). Full guide, developer setup and rollback: [docs/INSTALL.md](docs/INSTALL.md).
+### The music player is optional
 
+The theme is complete on its own: without the Media Bridge plugin there is simply no player and no "♫" line, and nothing else changes. The plugin is Windows-only and is distributed here on GitHub, not through the Millennium plugin store. Already have the theme and want music later? From the release zip, copy just `plugins\steam-live-messenger-media` into `millennium\plugins\`, then enable it as in step 5.
+
+From a clone, `powershell -ExecutionPolicy Bypass -File tools\install.ps1` does step 3 for you (and builds the music helper with the compiler that ships with Windows). Full guide, developer setup and rollback: [docs/INSTALL.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/INSTALL.md).
 ### Uninstall
 
 Steam ▸ Millennium ▸ Themes → **Default**, disable the Media Bridge plugin, then delete `millennium\themes\steam-live-messenger`, `millennium\plugins\steam-live-messenger-media` and `%LOCALAPPDATA%\SteamLiveMessenger` — or run `tools\uninstall.ps1`, which removes those three for you. Steam itself is never modified.
@@ -130,7 +133,7 @@ Steam ▸ Millennium ▸ Themes → **Default**, disable the Media Bridge plugin
 | Windows Media Player | ✅ |
 | Classic Spotify installer, browsers (YouTube), Apple Music, VLC | ⚠️ untested — any app in Windows' media controls should work |
 
-Steam can change its interface at any time. Every Steam class the theme relies on is listed in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md); features switch themselves off when they can't find what they need, and the theme can always be turned off from Millennium.
+Steam can change its interface at any time. Every Steam class the theme relies on is listed in [docs/COMPATIBILITY.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/COMPATIBILITY.md); features switch themselves off when they can't find what they need, and the theme can always be turned off from Millennium.
 
 ## Privacy and security
 
@@ -141,7 +144,7 @@ Steam can change its interface at any time. Every Steam class the theme relies o
 - **Local only:** two preferences in `localStorage` (mute sounds, player collapsed); settings live in Millennium's config.
 - No Steam binaries are modified, no game processes are touched, nothing interacts with anti-cheat. The helper needs no admin rights and exits with Steam.
 
-Report a vulnerability privately: [SECURITY.md](SECURITY.md).
+Report a vulnerability privately: [SECURITY.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/SECURITY.md).
 
 ## Troubleshooting
 
@@ -153,7 +156,7 @@ Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 | I hear every sound twice | Turn off Steam's chat sounds, or the theme's Sound pack. |
 | Something looks broken after a Steam update | Switch to Default in Millennium, then [open a "Steam update" issue](https://github.com/skursatToklucu/steam-live-messenger/issues/new/choose) with your Steam build number. |
 
-More: [docs/INSTALL.md](docs/INSTALL.md#8-troubleshooting).
+More: [docs/INSTALL.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/INSTALL.md#8-troubleshooting).
 
 ## Known limitations
 
@@ -162,7 +165,7 @@ More: [docs/INSTALL.md](docs/INSTALL.md#8-troubleshooting).
 - Pop-ups appear inside the Friends window; Steam's own desktop toasts stay.
 - The group chat settings panels, the emoticon picker and Steam's menus outside the friends UI keep Steam's look.
 
-All of them, with the reasons: [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Test report: [docs/TESTING.md](docs/TESTING.md).
+All of them, with the reasons: [docs/LIMITATIONS.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/LIMITATIONS.md). Test report: [docs/TESTING.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/TESTING.md).
 
 ## Roadmap
 
@@ -173,14 +176,18 @@ Planned, not promised — ideas and help welcome:
 - **v1.3** — Optional, opt-in sharing of what you're listening to with friends who also use the theme.
 - Also: Linux media support (MPRIS), desktop notifications, a dark style.
 
+## How it's made
+
+Steam Live Messenger is **AI-assisted**: most of its code, documentation and the scripts that draw its emoticons and synthesize its sounds were written with [Claude](https://www.anthropic.com/claude) (Anthropic), directed by the maintainer. Every release is tested on the real Steam client before it is published ([test report](https://github.com/skursatToklucu/steam-live-messenger/blob/main/docs/TESTING.md)), and the maintainer keeps the theme working as Steam and Millennium change. The artwork is SVG and CSS code and the sounds are synthesized by a script, so no output of image- or audio-generation models is shipped.
+
 ## Contributing
 
-Bug reports, Steam-update reports, translations and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Ground rules in one line: original assets only, no network access, and never change what Steam sends.
+Bug reports, Steam-update reports, translations and pull requests are welcome — see [CONTRIBUTING.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/CONTRIBUTING.md). Ground rules in one line: original assets only, no network access, and never change what Steam sends.
 
 ## Disclaimer
 
-Steam Live Messenger is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Valve Corporation, Microsoft Corporation or Spotify AB. "Steam" is a trademark of Valve; "Windows", "MSN" and "Windows Live" are trademarks of Microsoft; "Spotify" is a trademark of Spotify AB. They are used only to describe compatibility and the era being recreated. All artwork, emoticons and sounds were made for this project ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Steam Live Messenger is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Valve Corporation, Microsoft Corporation or Spotify AB. "Steam" is a trademark of Valve; "Windows", "MSN" and "Windows Live" are trademarks of Microsoft; "Spotify" is a trademark of Spotify AB. They are used only to describe compatibility and the era being recreated. All artwork, emoticons and sounds were made for this project ([THIRD_PARTY_NOTICES.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/THIRD_PARTY_NOTICES.md)).
 
 ## License
 
-[MIT](LICENSE) for the code. Project artwork and sounds (all synthesized by `tools/build-sounds.py`) are CC0; details in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](https://github.com/skursatToklucu/steam-live-messenger/blob/main/LICENSE) for the code. Project artwork and sounds (all synthesized by `tools/build-sounds.py`) are CC0; details in [THIRD_PARTY_NOTICES.md](https://github.com/skursatToklucu/steam-live-messenger/blob/main/THIRD_PARTY_NOTICES.md).
